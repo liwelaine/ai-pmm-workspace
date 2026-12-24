@@ -1,0 +1,16 @@
+{
+  "sha256": "c5dd99d3b865805693e8d1df0c9b9a216d5b7d3e92f22020c323fb9c06d139c4",
+  "checked_on": "2026-12-24",
+  "errors": 0,
+  "warnings": 0,
+  "claims": [
+    "THX-ROLES",
+    "THX-ROLES-KEEP"
+  ],
+  "release_blockers": [
+    "THX-ROLES: status is company-reported, needs human approval",
+    "THX-ROLES-KEEP: status is company-reported, needs human approval"
+  ],
+  "findings": [],
+  "asset": "content/drafts/example-lifecycle-campaign.md"
+}

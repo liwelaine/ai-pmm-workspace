@@ -1,0 +1,40 @@
+{
+  "asset": "content/drafts/example-seo-aeo.md",
+  "sha256": "1950b685176322791abea74724095a1f7919826f97de750d9d6249f8c5f69b29",
+  "reviewer": "fact-checker-agent",
+  "result": "pass",
+  "at": "2026-12-24T04:34:56+00:00",
+  "reasons": [],
+  "findings": [
+    {
+      "line": 28,
+      "claim_id": "THX-RECOVERY-SPEED",
+      "verdict": "supported",
+      "reason": "Matches the homepage wording 'resolves every flagged order in under a minute' and is attributed to Thanx."
+    },
+    {
+      "line": 32,
+      "claim_id": "BUB-PROFILE",
+      "verdict": "supported",
+      "reason": "'Quick-service burrito brand' matches 'QSR burrito brand'. The thumbs-down comparison is supported by BUB-ALL-GUESTS, cited in the next sentence."
+    },
+    {
+      "line": 32,
+      "claim_id": "BUB-ALL-GUESTS",
+      "verdict": "supported",
+      "reason": "49% vs 37%, the 14-day window, the thumbs-down group and the September 1, 2026 start date match the web page and PDF. Presented as company-reported."
+    },
+    {
+      "line": 34,
+      "claim_id": "BUB-FIRST-TIME",
+      "verdict": "supported",
+      "reason": "28% vs 14%, the first-time thumbs-down group and the 14-day window match. PDF page 5 supports 'since September 2026'. Shown after the all-guest result, as the notes require."
+    },
+    {
+      "line": 36,
+      "claim_id": "BUB-FIRST-TIME",
+      "verdict": "supported",
+      "reason": "No sample size or location selection method was found in the web page extract or the PDF. The sentence correctly limits causal conclusions."
+    }
+  ]
+}

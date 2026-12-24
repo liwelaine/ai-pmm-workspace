@@ -1,0 +1,520 @@
+{
+  "_readme": "Shared claim ledger. See knowledge/README.md. Only a person sets status to approved or permission to granted.",
+  "claims": [
+    {
+      "id": "THX-SEGMENTS",
+      "kind": "product",
+      "subject": "Thanx",
+      "claim": "AI-powered segmentation with 400+ guest attributes",
+      "values": [
+        "400+"
+      ],
+      "quote": "AI-powered segmentation and 400+ guest attributes make sophisticated restaurant guest engagement campaigns simple to build and deploy",
+      "source_url": "https://www.thanx.com",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "THX-RECOVERY-SPEED",
+      "kind": "product",
+      "subject": "Thanx",
+      "claim": "RecoveryAI resolves flagged orders in under a minute",
+      "values": [
+        "under a minute"
+      ],
+      "quote": "RecoveryAI resolves every flagged order in under a minute",
+      "source_url": "https://www.thanx.com",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "THX-SECURITY",
+      "kind": "product",
+      "subject": "Thanx",
+      "claim": "SOC 2 Type II certified; PCI DSS Level 1 Service Provider",
+      "values": [
+        "2",
+        "1"
+      ],
+      "quote": "SOC 2 Type II certified, PCI DSS Level 1 Service Provider",
+      "source_url": "https://www.thanx.com",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "THX-ROLES",
+      "kind": "product",
+      "subject": "Thanx",
+      "claim": "Custom dashboard roles that can be scoped to locations",
+      "values": [],
+      "quote": "Role-based permissions lets you create custom roles with exactly the right level of access for each person on your team and scope those roles to specific locations",
+      "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "THX-ROLES-KEEP",
+      "kind": "product",
+      "subject": "Thanx",
+      "claim": "Existing dashboard users keep their access at launch",
+      "values": [],
+      "quote": "Everyone currently in your dashboard keeps their existing access",
+      "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "THX-SEGMENT-REVIEW",
+      "kind": "product",
+      "subject": "Thanx",
+      "claim": "Review of AI-generated segments stays on by default; skipping it is optional",
+      "values": [],
+      "quote": "Segment review remains the default option; opting out is your choice",
+      "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "THX-SUNDAY",
+      "kind": "product",
+      "subject": "Thanx",
+      "claim": "Loyalty members paying through Sunday can log in, see points, apply a reward and earn points",
+      "values": [],
+      "quote": "existing loyalty members who pay through Sunday's digital bill experience can log in to their Thanx account, see their points balance, apply a reward at checkout, and earn points on the transaction",
+      "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "THX-SUNDAY-SIZE",
+      "kind": "product",
+      "subject": "Sunday",
+      "claim": "Sunday is used by 3,500+ restaurant brands",
+      "values": [
+        "3,500+"
+      ],
+      "quote": "Sunday is a pay-at-table solution used by 3,500+ restaurant brands",
+      "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "THX-SIGNUPS",
+      "kind": "product",
+      "subject": "Thanx",
+      "claim": "Signups by Location report attributes each signup to a store",
+      "values": [],
+      "quote": "The Signups by Location report gives you a per-store breakdown of loyalty signups, with each signup attributed to the location that drove it",
+      "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "THX-SIGNUPS-LIMIT",
+      "kind": "product",
+      "subject": "Thanx",
+      "claim": "Report accuracy depends on POS enrollment or location-tagged QR codes",
+      "values": [],
+      "quote": "the report gets more accurate as you enable POS enrollment or deploy location-tagged UTM QR codes",
+      "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "SONNYS-DISCOUNT",
+      "kind": "customer",
+      "subject": "Sonny's BBQ",
+      "claim": "Effective discount rate fell from about 10% to 1%",
+      "values": [
+        "10%",
+        "1%"
+      ],
+      "quote": "reduced its effective discount rate from ~10% to 1%",
+      "source_url": "https://www.thanx.com/case-studies/sonnys-bbq",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "conflicted",
+      "notes": "The same case study shows '<1%' in its results box and '1%' in its text. Ask the case study owner which is right, with timeframe and calculation."
+    },
+    {
+      "id": "SONNYS-LOYAL-42",
+      "kind": "customer",
+      "subject": "Sonny's BBQ",
+      "claim": "42% growth in a group of loyal guests",
+      "values": [
+        "42%"
+      ],
+      "quote": "increased habitual users by 42%",
+      "source_url": "https://www.thanx.com/case-studies/sonnys-bbq",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "conflicted",
+      "notes": "Thanx uses '42%' for both 'habitual users' and 'engaged customers', even on the same homepage. The PDF calls it 'habitual customer growth' in 'the last 90 days'. The metric needs one definition."
+    },
+    {
+      "id": "SONNYS-REDEMPTION",
+      "kind": "customer",
+      "subject": "Sonny's BBQ",
+      "claim": "Redemptions up 4x",
+      "values": [
+        "4x"
+      ],
+      "quote": "redemptions by 4x",
+      "source_url": "https://www.thanx.com/case-studies/sonnys-bbq",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "conflicted",
+      "notes": "The same page labels 4x as 'redemption rate', 'redemption efficiency' and 'redemptions'. These are different measures. The PDF adds 'double the redemption rate of previous mass-market campaigns, resulting in a 4x increase in efficiency'. Timeframe not stated. Found by fact-checker-agent."
+    },
+    {
+      "id": "SONNYS-DIGITAL",
+      "kind": "customer",
+      "subject": "Sonny's BBQ",
+      "claim": "15% digital revenue growth in 6 months, with Thanx and Toast both implemented",
+      "values": [
+        "15%",
+        "6"
+      ],
+      "quote": "Through the implementation of Thanx (as well as Toast, also implemented in the last year), Sonny's BBQ grew its digital revenue by 15% in 6 months.",
+      "source_url": "https://cdn.prod.website-files.com/67ebf334c5ed562314ad1fdc/6911eb53b454858159081be4_Thanx-Sonnys-Case-Study.pdf",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "company-reported",
+      "notes": "Always state the period and Toast. Quote is from page 5 of the PDF linked from https://www.thanx.com/case-studies/sonnys-bbq, which omits both. Read by hand: verify_sources.py cannot read PDFs. Baseline, exact dates and measurement method not stated."
+    },
+    {
+      "id": "OAK-AOV",
+      "kind": "customer",
+      "subject": "Oakberry",
+      "claim": "Loyalty members spend 25% more per in-store order than non-members",
+      "values": [
+        "25%"
+      ],
+      "quote": "Loyalty members now spend 25% more per order in-store than non-members",
+      "source_url": "https://www.thanx.com/case-studies/oakberry",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "company-reported",
+      "notes": "Members compared with non-members, so this does not show that loyalty caused the difference."
+    },
+    {
+      "id": "OAK-SALES",
+      "kind": "customer",
+      "subject": "Oakberry",
+      "claim": "20% month-over-month first-party digital sales growth for two months",
+      "values": [
+        "20%",
+        "two"
+      ],
+      "quote": "two straight months of 20% month-over-month growth in first-party digital sales",
+      "source_url": "https://www.thanx.com/case-studies/oakberry",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "company-reported",
+      "notes": "Covers two months only. Starting sales level not stated."
+    },
+    {
+      "id": "OAK-RETENTION",
+      "kind": "customer",
+      "subject": "Oakberry",
+      "claim": "30-day new guest retention improved by 50%",
+      "values": [
+        "30-day",
+        "30",
+        "50%"
+      ],
+      "quote": "improving 30-day new guest retention by 50%",
+      "source_url": "https://www.thanx.com/case-studies/oakberry",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "conflicted",
+      "notes": "The same page also says 'nearly 50%'. Exact figure and baseline needed."
+    },
+    {
+      "id": "POKE-MEMBERS",
+      "kind": "customer",
+      "subject": "Pokeworks",
+      "claim": "New member sign-ups grew 4x within seven months",
+      "values": [
+        "4x"
+      ],
+      "quote": "4x growth in new member sign-ups",
+      "source_url": "https://www.thanx.com/case-studies/pokeworks",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "company-reported",
+      "notes": "Compared with the previous program, over seven months (stated in the PDF). No baseline figure stated."
+    },
+    {
+      "id": "POKE-14",
+      "kind": "customer",
+      "subject": "Pokeworks",
+      "claim": "14% loyalty sales increase",
+      "values": [
+        "14%"
+      ],
+      "quote": "Double-digit loyalty sales increase YoY, 14% increase in July",
+      "source_url": "https://www.thanx.com",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "conflicted",
+      "notes": "The 14% figure is on the homepage, but the Pokeworks case study gives no figure, only 'double-digit'. The homepage names July; the PDF describes an October campaign."
+    },
+    {
+      "id": "BUB-PROFILE",
+      "kind": "customer",
+      "subject": "Bubbakoo's",
+      "claim": "147 locations, mostly franchised",
+      "values": [
+        "147"
+      ],
+      "quote": "a QSR burrito brand with 147 locations, most of them run by franchisees",
+      "source_url": "https://www.thanx.com/case-studies/bubbakoos-recoveryai",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "company-reported"
+    },
+    {
+      "id": "BUB-FIRST-TIME",
+      "kind": "customer",
+      "subject": "Bubbakoo's",
+      "claim": "First-time guests returning within 14 days: 28% at RecoveryAI locations, 14% at others",
+      "values": [
+        "28%",
+        "14%",
+        "14"
+      ],
+      "quote": "28% of first-time guests came back within 14 days at RecoveryAI locations, compared with 14% at locations without it",
+      "source_url": "https://www.thanx.com/case-studies/bubbakoos-recoveryai",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "company-reported",
+      "notes": "First-time guests who rated an order thumbs-down. The PDF dates this 'since September 2026'; the web page gives no date. Sample size and location selection not stated. Always pair with BUB-ALL-GUESTS."
+    },
+    {
+      "id": "BUB-ALL-GUESTS",
+      "kind": "customer",
+      "subject": "Bubbakoo's",
+      "claim": "All thumbs-down guests returning within 14 days: 49% vs 37%",
+      "values": [
+        "49%",
+        "37%",
+        "14",
+        "1.3x"
+      ],
+      "quote": "Across all guests who rated an order thumbs-down since September 1, 2026, 49% at RecoveryAI locations came back within 14 days, compared with 37% at locations without it, a 1.3x lift",
+      "source_url": "https://www.thanx.com/case-studies/bubbakoos-recoveryai",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "company-reported",
+      "notes": "Always state 'since September 1, 2026'. The broader and smaller effect. Sample size and location selection not stated."
+    },
+    {
+      "id": "BUB-FEES",
+      "kind": "customer",
+      "subject": "Bubbakoo's",
+      "claim": "Returning guests spent $5.20 per $1 in fees within 30 days, before rewards",
+      "values": [
+        "$5.20",
+        "30",
+        "$1"
+      ],
+      "quote": "Returning guests spent $5.20 within 30 days for every $1 in fees, before rewards",
+      "source_url": "https://www.thanx.com/case-studies/bubbakoos-recoveryai",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-06-24",
+      "permission": "not-requested",
+      "status": "company-reported",
+      "notes": "The PDF limits this to guests RecoveryAI resolved and their first return visit. Excludes reward cost and is revenue, not profit. Do not call it ROI."
+    },
+    {
+      "id": "PUNCHH-HEADLINE",
+      "kind": "competitor",
+      "subject": "Punchh",
+      "claim": "Homepage headline",
+      "values": [],
+      "quote": "Turn Every Guest Engagement Into Revenue",
+      "source_url": "https://punchh.com/",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-03-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "PUNCHH-BRANDING",
+      "kind": "competitor",
+      "subject": "Punchh",
+      "claim": "PAR Punchh is now part of PAR Engagement",
+      "values": [],
+      "quote": "PAR Punchh is now part of PAR Engagement",
+      "source_url": "https://punchh.com/",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-03-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "PUNCHH-LOYALTY",
+      "kind": "competitor",
+      "subject": "Punchh",
+      "claim": "Loyalty with points, tiers and referrals",
+      "values": [],
+      "quote": "Create a loyalty program as unique as your brand, points, tiers, referrals, and beyond",
+      "source_url": "https://punchh.com/solutions/loyalty/",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-03-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "PUNCHH-APIS",
+      "kind": "competitor",
+      "subject": "Punchh",
+      "claim": "Open ecosystem and APIs for integration",
+      "values": [],
+      "quote": "Our open ecosystem and robust APIs allow for fast, secure integration into your existing tech stack",
+      "source_url": "https://punchh.com/solutions/loyalty/",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-03-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "PUNCHH-BRANDS",
+      "kind": "competitor",
+      "subject": "Punchh",
+      "claim": "Trusted by over 275 global brands",
+      "values": [
+        "275"
+      ],
+      "quote": "Trusted by over 275 global brands",
+      "source_url": "https://punchh.com/",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-03-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "PAYX-SUITE",
+      "kind": "competitor",
+      "subject": "Paytronix",
+      "claim": "One suite: online ordering, loyalty, messaging, AI insights, payments",
+      "values": [],
+      "quote": "Combining online ordering, loyalty, omnichannel messaging, AI insights, and payments in one suite",
+      "source_url": "https://www.paytronix.com/",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-03-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "PAYX-BRANDS",
+      "kind": "competitor",
+      "subject": "Paytronix",
+      "claim": "Trusted by 1,800 brands",
+      "values": [
+        "1,800"
+      ],
+      "quote": "Guest Engagement Suite Trusted by 1,800 Brands",
+      "source_url": "https://www.paytronix.com/",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-03-24",
+      "permission": "not-required",
+      "status": "company-reported"
+    },
+    {
+      "id": "PAYX-INTEGRATIONS",
+      "kind": "competitor",
+      "subject": "Paytronix",
+      "claim": "Integration count",
+      "values": [
+        "450"
+      ],
+      "quote": "Launch your programs with more than 450 existing integrations",
+      "source_url": "https://www.paytronix.com/",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-03-24",
+      "permission": "not-required",
+      "status": "conflicted",
+      "notes": "The same homepage also says '500+ integration partners'. These may count different things."
+    },
+    {
+      "id": "PAYX-PRICING",
+      "kind": "competitor",
+      "subject": "Paytronix",
+      "claim": "Pricing page asks visitors to complete a form",
+      "values": [],
+      "quote": "Just fill out the form below and one of our program design experts will connect with you",
+      "source_url": "https://www.paytronix.com/pricing/",
+      "source_type": "vendor-marketing",
+      "checked_on": "2026-12-24",
+      "expires_on": "2027-03-24",
+      "permission": "not-required",
+      "status": "company-reported",
+      "notes": "No price figures observed on this page as of 2026-12-24."
+    }
+  ]
+}

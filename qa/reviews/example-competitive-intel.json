@@ -1,0 +1,118 @@
+{
+  "asset": "content/drafts/example-competitive-intel.md",
+  "sha256": "30dab9b440f51024348ba2610285057a409aace53c8bc71afbecb2654f6aafd7",
+  "reviewer": "fact-checker-agent",
+  "result": "pass",
+  "at": "2026-12-24T04:30:41+00:00",
+  "reasons": [],
+  "findings": [
+    {
+      "line": 23,
+      "claim_id": "THX-SEGMENTS",
+      "verdict": "supported",
+      "reason": "Matches the recorded wording and is attributed to Thanx. Also used at line 65."
+    },
+    {
+      "line": 24,
+      "claim_id": "THX-SUNDAY",
+      "verdict": "supported",
+      "reason": "Points view, reward and earning match the quote; attributed. Also used at line 63."
+    },
+    {
+      "line": 26,
+      "claim_id": "BUB-ALL-GUESTS",
+      "verdict": "supported",
+      "reason": "States group, 14-day window, start date and comparison without implying cause. Missing sample size and location selection are disclosed at line 70. Confirmed on the source page."
+    },
+    {
+      "line": 30,
+      "claim_id": "PUNCHH-HEADLINE",
+      "verdict": "supported",
+      "reason": "Exact headline, confirmed on the homepage."
+    },
+    {
+      "line": 31,
+      "claim_id": "PUNCHH-BRANDING",
+      "verdict": "supported",
+      "reason": "Exact banner text, confirmed on the homepage. Line 84 states no motive and line 88 is labeled as low-confidence inference."
+    },
+    {
+      "line": 33,
+      "claim_id": "PUNCHH-LOYALTY",
+      "verdict": "supported",
+      "reason": "Faithful paraphrase of 'as unique as your brand'; attributed."
+    },
+    {
+      "line": 34,
+      "claim_id": "PUNCHH-APIS",
+      "verdict": "supported",
+      "reason": "Matches the open ecosystem and APIs quote; attributed. Also used at line 50."
+    },
+    {
+      "line": 36,
+      "claim_id": "PUNCHH-BRANDS",
+      "verdict": "supported",
+      "reason": "Matches 'over 275 global brands' and is attributed. Also used at line 51."
+    },
+    {
+      "line": 42,
+      "claim_id": "PAYX-SUITE",
+      "verdict": "supported",
+      "reason": "Suite components match the quote. At line 49 the buyer expectation is sales inference rather than a source statement; labeling it is recommended."
+    },
+    {
+      "line": 44,
+      "claim_id": "PAYX-PRICING",
+      "verdict": "supported",
+      "reason": "Matches the form instruction, confirmed on the pricing page."
+    },
+    {
+      "line": 45,
+      "claim_id": "PAYX-BRANDS",
+      "verdict": "supported",
+      "reason": "Matches 'Trusted by 1,800 Brands' and is attributed. Also used at line 51, with a comparability caveat at line 53."
+    },
+    {
+      "line": 61,
+      "claim_id": "THX-ROLES",
+      "verdict": "supported",
+      "reason": "Custom roles scoped to specific locations matches the quote; attributed."
+    },
+    {
+      "line": 62,
+      "claim_id": "THX-RECOVERY-SPEED",
+      "verdict": "supported",
+      "reason": "Matches 'every flagged order in under a minute', confirmed on the homepage; attributed to Thanx."
+    },
+    {
+      "line": 64,
+      "claim_id": "THX-SIGNUPS",
+      "verdict": "supported",
+      "reason": "Matches the quote, with the accuracy limit stated at line 69."
+    },
+    {
+      "line": 69,
+      "claim_id": "THX-SIGNUPS-LIMIT",
+      "verdict": "supported",
+      "reason": "Matches the recorded accuracy condition."
+    },
+    {
+      "line": 77,
+      "claim_id": "PAYX-INTEGRATIONS",
+      "verdict": "supported",
+      "reason": "Named as a conflicted ledger entry, not cited as evidence. The conflict is confirmed on the homepage and no figure is quoted."
+    },
+    {
+      "line": 35,
+      "claim_id": "UNCITED",
+      "verdict": "supported",
+      "reason": "Dated, page-specific 'not observed' wording. No pricing seen on the three Punchh pages when opened."
+    },
+    {
+      "line": 73,
+      "claim_id": "UNCITED",
+      "verdict": "supported",
+      "reason": "No integration partner list seen on the Punchh or Paytronix pages opened, and the draft says other pages may name partners. Linking the vendors' partner directories is recommended."
+    }
+  ]
+}

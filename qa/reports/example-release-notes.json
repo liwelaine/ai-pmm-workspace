@@ -1,0 +1,20 @@
+{
+  "sha256": "2f315cda7d6bdb9c996a8e1a82ea49a8d1d876911763bcf2efa7c9ba97f00f05",
+  "checked_on": "2026-12-24",
+  "errors": 0,
+  "warnings": 0,
+  "claims": [
+    "THX-ROLES",
+    "THX-ROLES-KEEP",
+    "THX-SIGNUPS",
+    "THX-SIGNUPS-LIMIT"
+  ],
+  "release_blockers": [
+    "THX-ROLES: status is company-reported, needs human approval",
+    "THX-ROLES-KEEP: status is company-reported, needs human approval",
+    "THX-SIGNUPS: status is company-reported, needs human approval",
+    "THX-SIGNUPS-LIMIT: status is company-reported, needs human approval"
+  ],
+  "findings": [],
+  "asset": "content/drafts/example-release-notes.md"
+}

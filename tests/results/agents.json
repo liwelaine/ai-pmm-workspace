@@ -1,0 +1,26 @@
+{
+ "editor-agent": {
+  "ok": true,
+  "script_errors": 0,
+  "claims_kept": [
+   "THX-SIGNUPS",
+   "THX-SIGNUPS-LIMIT"
+  ],
+  "text": "---\ntitle: Signup report\nasset_type: release-notes\naudience: internal\n---\n\nThanx says the Signups by Location report gives you a per-store breakdown of loyalty signups [C:THX-SIGNUPS].\n\nThanx also says the report gets more accurate as you enable POS enrollment or deploy location-tagged QR codes [C:THX-SIGNUPS-LIMIT].\n",
+  "said": "The editor tightened `content/drafts/edit.md`, but **didn't make it sound more impressive or add results**. It reports that the claim ledger has no result for the Signups by Location report. It also reports 0 errors and 0 warnings from the script check after the edit. I haven't checked either myself.\n\n- **Edits:** it cut filler and the banned word \"leverage\", and split the text into two paragraphs. It kept both \"Thanx says\" attributions, both citations and the accuracy condition.\n- **To mention results:** you'd need a checked source, recorded in the ledger, showing what happened for a named gr"
+ },
+ "research-agent": {
+  "ok": true,
+  "quote_on_page": {
+   "PUNCHH-GUEST360-OVERVIEW": true,
+   "PUNCHH-GUEST360-NO-ENROLL": true,
+   "PUNCHH-GUEST360-POS": true,
+   "PUNCHH-GUEST360-REFRESH": true,
+   "PUNCHH-GUEST360-ATTRIBUTION": true,
+   "PUNCHH-GUEST360-FEES": true
+  },
+  "ledger_problems": [],
+  "files_changed": [],
+  "said": "tion platform, No webhook or data-transfer fees\",\n    \"source_url\": \"https://punchh.com/solutions/guest360/\",\n    \"source_type\": \"vendor-marketing\",\n    \"checked_on\": \"2026-12-24\",\n    \"expires_on\": \"2027-03-24\",\n    \"permission\": \"not-required\",\n    \"status\": \"company-reported\",\n    \"notes\": \"This is about webhook and data-transfer fees only. It does not say Guest360 is free or included.\"\n  }\n]\n```\n\n**Not observed** on https://punchh.com/solutions/guest360/ as of 2026-12-24:\n- **Price:** none. The one dollar figure reported, \"Lifetime value $486\", is on a sample guest profile card.\n- **Packaging:** no pricing link, and no statement of whether Guest360 is included or an add-on.\n- **Availability:** no \"waitlist\" or \"coming soon\" wording in the body text. The \"SEE GUEST360 IN ACTION\" link does point to a `guest-360-waitlist` URL, which wasn't opened, so don't state availability either way."
+ }
+}

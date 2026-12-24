@@ -1,0 +1,18 @@
+{
+  "_status": "Draft rules inferred from public pages. Not approved by any brand owner.",
+  "company": "Thanx",
+  "competitors": ["Punchh", "Paytronix"],
+  "numeric_names": ["Guest360"],
+  "banned": [
+    {"term": "leverage", "use": "say 'use'"},
+    {"term": "utilize", "use": "say 'use'"},
+    {"term": "synergy", "use": "name the actual benefit"},
+    {"term": "cutting-edge", "use": "say what is new"},
+    {"term": "seamless", "use": "say which step is removed"},
+    {"term": "seamlessly", "use": "say which step is removed"},
+    {"term": "supercharge", "use": "name the change"},
+    {"term": "unlock", "use": "say what the reader can now do"},
+    {"term": "customers love", "use": "cite a customer"},
+    {"term": "Thanks", "use": "the company name is spelled Thanx; for gratitude, say 'thank you'"}
+  ]
+}

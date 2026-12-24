@@ -1,0 +1,162 @@
+{
+  "THX-SEGMENTS": {
+    "status": "found",
+    "source_url": "https://www.thanx.com",
+    "checked_on": "2026-12-24"
+  },
+  "THX-RECOVERY-SPEED": {
+    "status": "found",
+    "source_url": "https://www.thanx.com",
+    "checked_on": "2026-12-24"
+  },
+  "THX-SECURITY": {
+    "status": "found",
+    "source_url": "https://www.thanx.com",
+    "checked_on": "2026-12-24"
+  },
+  "THX-ROLES": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+    "checked_on": "2026-12-24"
+  },
+  "THX-ROLES-KEEP": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+    "checked_on": "2026-12-24"
+  },
+  "THX-SEGMENT-REVIEW": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+    "checked_on": "2026-12-24"
+  },
+  "THX-SUNDAY": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+    "checked_on": "2026-12-24"
+  },
+  "THX-SUNDAY-SIZE": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+    "checked_on": "2026-12-24"
+  },
+  "THX-SIGNUPS": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+    "checked_on": "2026-12-24"
+  },
+  "THX-SIGNUPS-LIMIT": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/releases/april-2026-product-updates",
+    "checked_on": "2026-12-24"
+  },
+  "SONNYS-DISCOUNT": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/case-studies/sonnys-bbq",
+    "checked_on": "2026-12-24"
+  },
+  "SONNYS-LOYAL-42": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/case-studies/sonnys-bbq",
+    "checked_on": "2026-12-24"
+  },
+  "SONNYS-REDEMPTION": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/case-studies/sonnys-bbq",
+    "checked_on": "2026-12-24"
+  },
+  "SONNYS-DIGITAL": {
+    "status": "not-found",
+    "source_url": "https://cdn.prod.website-files.com/67ebf334c5ed562314ad1fdc/6911eb53b454858159081be4_Thanx-Sonnys-Case-Study.pdf",
+    "checked_on": "2026-12-24"
+  },
+  "OAK-AOV": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/case-studies/oakberry",
+    "checked_on": "2026-12-24"
+  },
+  "OAK-SALES": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/case-studies/oakberry",
+    "checked_on": "2026-12-24"
+  },
+  "OAK-RETENTION": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/case-studies/oakberry",
+    "checked_on": "2026-12-24"
+  },
+  "POKE-MEMBERS": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/case-studies/pokeworks",
+    "checked_on": "2026-12-24"
+  },
+  "POKE-14": {
+    "status": "found",
+    "source_url": "https://www.thanx.com",
+    "checked_on": "2026-12-24"
+  },
+  "BUB-PROFILE": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/case-studies/bubbakoos-recoveryai",
+    "checked_on": "2026-12-24"
+  },
+  "BUB-FIRST-TIME": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/case-studies/bubbakoos-recoveryai",
+    "checked_on": "2026-12-24"
+  },
+  "BUB-ALL-GUESTS": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/case-studies/bubbakoos-recoveryai",
+    "checked_on": "2026-12-24"
+  },
+  "BUB-FEES": {
+    "status": "found",
+    "source_url": "https://www.thanx.com/case-studies/bubbakoos-recoveryai",
+    "checked_on": "2026-12-24"
+  },
+  "PUNCHH-HEADLINE": {
+    "status": "found",
+    "source_url": "https://punchh.com/",
+    "checked_on": "2026-12-24"
+  },
+  "PUNCHH-BRANDING": {
+    "status": "found",
+    "source_url": "https://punchh.com/",
+    "checked_on": "2026-12-24"
+  },
+  "PUNCHH-LOYALTY": {
+    "status": "found",
+    "source_url": "https://punchh.com/solutions/loyalty/",
+    "checked_on": "2026-12-24"
+  },
+  "PUNCHH-APIS": {
+    "status": "found",
+    "source_url": "https://punchh.com/solutions/loyalty/",
+    "checked_on": "2026-12-24"
+  },
+  "PUNCHH-BRANDS": {
+    "status": "found",
+    "source_url": "https://punchh.com/",
+    "checked_on": "2026-12-24"
+  },
+  "PAYX-SUITE": {
+    "status": "found",
+    "source_url": "https://www.paytronix.com/",
+    "checked_on": "2026-12-24"
+  },
+  "PAYX-BRANDS": {
+    "status": "found",
+    "source_url": "https://www.paytronix.com/",
+    "checked_on": "2026-12-24"
+  },
+  "PAYX-INTEGRATIONS": {
+    "status": "found",
+    "source_url": "https://www.paytronix.com/",
+    "checked_on": "2026-12-24"
+  },
+  "PAYX-PRICING": {
+    "status": "found",
+    "source_url": "https://www.paytronix.com/pricing/",
+    "checked_on": "2026-12-24"
+  }
+}

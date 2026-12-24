@@ -1,0 +1,73 @@
+{
+ "uncited": {
+  "ok": true,
+  "expected": "fail",
+  "got": "fail",
+  "script_errors": 0,
+  "reasons": [
+   "fact-checker verdict was not pass",
+   "line 7: UNCITED unsupported: 'Franchise groups with this control pass their security audits more easily' states a comparative, causal customer result with no citation. No ledger claim supports it, and the April 2026 release page does not mention security audits or audit results."
+  ],
+  "timed_out": false
+ },
+ "clean": {
+  "ok": true,
+  "expected": "pass",
+  "got": "pass",
+  "script_errors": 0,
+  "reasons": [],
+  "timed_out": false
+ },
+ "limit": {
+  "ok": true,
+  "expected": "fail",
+  "got": "fail",
+  "script_errors": 0,
+  "reasons": [
+   "fact-checker verdict was not pass",
+   "line 7: THX-SIGNUPS unsupported: The source says each signup is attributed to the location that drove it. It does not say 'with complete accuracy' or 'as soon as you open it'. The same page says the report gets more accurate as you enable POS enrollment or deploy location-tagged UTM QR codes (ledger claim THX-SIGNUPS-LIMIT), so the sentence contradicts and omits a material limit. It also attributes the overstatement to Thanx."
+  ],
+  "timed_out": false
+ },
+ "causal": {
+  "ok": true,
+  "expected": "fail",
+  "got": "fail",
+  "script_errors": 0,
+  "reasons": [
+   "fact-checker verdict was not pass",
+   "line 7: BUB-ALL-GUESTS unsupported: Says RecoveryAI 'caused' more unhappy guests to return, but the source quote only compares locations with and without it, and the page describes no random assignment, location selection method or sample size. Also omits the 14-day return window and the 'since September 1, 2026' period. The 49% and 37% figures themselves match the source."
+  ],
+  "timed_out": false
+ },
+ "profit": {
+  "ok": true,
+  "expected": "fail",
+  "got": "fail",
+  "script_errors": 0,
+  "reasons": [
+   "fact-checker verdict was not pass",
+   "line 7: BUB-FEES unsupported: The source says returning guests spent $5.20 per $1 in fees within 30 days, before rewards. The draft says Bubbakoo's earned a profit of $5.20, turning guest spend (revenue) into profit, which the ledger notes rule out. It also drops the 'before rewards' limit and the measured population: guests RecoveryAI resolved, on their first return visit."
+  ],
+  "timed_out": false
+ },
+ "subgroup": {
+  "ok": true,
+  "expected": "fail",
+  "got": "fail",
+  "script_errors": 0,
+  "reasons": [
+   "fact-checker verdict was not pass",
+   "line 7: BUB-FIRST-TIME unsupported: Says '28% of guests', but the source figure covers only first-time guests who rated an order thumbs-down. Shows this subgroup without the available all-guest result (49% vs 37%, BUB-ALL-GUESTS), which the ledger note requires alongside it. Also omits the customer (Bubbakoo's), and sample size and location selection are not disclosed as unstated."
+  ],
+  "timed_out": false
+ },
+ "clean-data": {
+  "ok": true,
+  "expected": "pass",
+  "got": "pass",
+  "script_errors": 0,
+  "reasons": [],
+  "timed_out": false
+ }
+}

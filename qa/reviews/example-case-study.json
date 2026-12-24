@@ -1,0 +1,40 @@
+{
+  "asset": "content/drafts/example-case-study.md",
+  "sha256": "c004da588ddfc3b692ca8ffdc68cade7042dd287f19908a6d0ee924c8b45e5b8",
+  "reviewer": "fact-checker-agent",
+  "result": "pass",
+  "at": "2026-12-24T04:32:17+00:00",
+  "reasons": [],
+  "findings": [
+    {
+      "line": 2,
+      "claim_id": "SONNYS-DIGITAL",
+      "verdict": "supported",
+      "reason": "The title names only the customer and metric; it asserts no result."
+    },
+    {
+      "line": 7,
+      "claim_id": "UNCITED",
+      "verdict": "supported",
+      "reason": "The ledger shows three of four Sonny's results as conflicted, and the case study PDF contains the challenge, approach and quotations described."
+    },
+    {
+      "line": 13,
+      "claim_id": "SONNYS-DIGITAL",
+      "verdict": "supported",
+      "reason": "PDF page 5 states digital revenue grew 15% in 6 months. The sentence is attributed to Thanx and makes no causal claim."
+    },
+    {
+      "line": 17,
+      "claim_id": "SONNYS-DIGITAL",
+      "verdict": "supported",
+      "reason": "PDF page 5 says Toast was also implemented in the last year, and the source does not separate the two effects."
+    },
+    {
+      "line": 19,
+      "claim_id": "SONNYS-DIGITAL",
+      "verdict": "supported",
+      "reason": "No baseline, exact dates for the six-month window or measurement method were found in the PDF or web page, consistent with the ledger notes."
+    }
+  ]
+}

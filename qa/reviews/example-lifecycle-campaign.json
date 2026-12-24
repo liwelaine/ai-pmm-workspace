@@ -1,0 +1,46 @@
+{
+  "asset": "content/drafts/example-lifecycle-campaign.md",
+  "sha256": "c5dd99d3b865805693e8d1df0c9b9a216d5b7d3e92f22020c323fb9c06d139c4",
+  "reviewer": "fact-checker-agent",
+  "result": "pass",
+  "at": "2026-12-24T04:26:32+00:00",
+  "reasons": [],
+  "findings": [
+    {
+      "line": 43,
+      "claim_id": "THX-ROLES",
+      "verdict": "supported",
+      "reason": "Attributed to Thanx and matches the source: create custom roles and scope them to specific locations."
+    },
+    {
+      "line": 71,
+      "claim_id": "THX-ROLES",
+      "verdict": "supported",
+      "reason": "Faithful paraphrase of the source on access level for each person and location scope, attributed to Thanx."
+    },
+    {
+      "line": 91,
+      "claim_id": "THX-ROLES-KEEP",
+      "verdict": "supported",
+      "reason": "Attributed to the release notes and limited to people in the dashboard at launch. 'Kept' restates the source's 'keeps' without changing the meaning."
+    },
+    {
+      "line": 71,
+      "claim_id": "UNCITED",
+      "verdict": "supported",
+      "reason": "Grouping people into one role matches the live page ('Create a role once, assign it to any number of users'), though the ledger has no entry for it."
+    },
+    {
+      "line": 85,
+      "claim_id": "UNCITED",
+      "verdict": "supported",
+      "reason": "Substance matches THX-ROLES-KEEP and line 91 gives the scope. Adding the claim ID is recommended."
+    },
+    {
+      "line": 103,
+      "claim_id": "UNCITED",
+      "verdict": "supported",
+      "reason": "Searches of the knowledge folder found no email results or benchmarks. The statement about opens matches lifecycle-campaign SKILL.md line 49; it was not independently verified."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "sha256": "1950b685176322791abea74724095a1f7919826f97de750d9d6249f8c5f69b29",
+  "checked_on": "2026-12-24",
+  "errors": 0,
+  "warnings": 0,
+  "claims": [
+    "BUB-ALL-GUESTS",
+    "BUB-FIRST-TIME",
+    "BUB-PROFILE",
+    "THX-RECOVERY-SPEED"
+  ],
+  "release_blockers": [
+    "BUB-ALL-GUESTS: status is company-reported, needs human approval",
+    "BUB-ALL-GUESTS: customer permission is not-requested",
+    "BUB-FIRST-TIME: status is company-reported, needs human approval",
+    "BUB-FIRST-TIME: customer permission is not-requested",
+    "BUB-PROFILE: status is company-reported, needs human approval",
+    "BUB-PROFILE: customer permission is not-requested",
+    "THX-RECOVERY-SPEED: status is company-reported, needs human approval"
+  ],
+  "findings": [],
+  "asset": "content/drafts/example-seo-aeo.md"
+}

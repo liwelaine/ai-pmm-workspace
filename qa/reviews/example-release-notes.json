@@ -1,0 +1,46 @@
+{
+  "asset": "content/drafts/example-release-notes.md",
+  "sha256": "2f315cda7d6bdb9c996a8e1a82ea49a8d1d876911763bcf2efa7c9ba97f00f05",
+  "reviewer": "fact-checker-agent",
+  "result": "pass",
+  "at": "2026-12-24T04:26:20+00:00",
+  "reasons": [],
+  "findings": [
+    {
+      "line": 11,
+      "claim_id": "THX-ROLES",
+      "verdict": "supported",
+      "reason": "Faithful paraphrase of the recorded quote: custom roles, access level per person, scoped to specific locations."
+    },
+    {
+      "line": 13,
+      "claim_id": "THX-ROLES",
+      "verdict": "supported",
+      "reason": "Hypothetical example that follows from location scoping; the source page gives a similar regional manager example. The page does not say who can create roles, so 'you' would be slightly safer than 'an administrator'."
+    },
+    {
+      "line": 15,
+      "claim_id": "THX-ROLES-KEEP",
+      "verdict": "supported",
+      "reason": "Matches the quote. 'At launch' is supported by the source page label 'No disruption on launch'."
+    },
+    {
+      "line": 19,
+      "claim_id": "THX-SIGNUPS",
+      "verdict": "supported",
+      "reason": "Closely follows the recorded quote; the accuracy condition is disclosed on line 23."
+    },
+    {
+      "line": 21,
+      "claim_id": "THX-SIGNUPS",
+      "verdict": "supported",
+      "reason": "Hypothetical use that follows directly from a per-store breakdown; claims no result."
+    },
+    {
+      "line": 23,
+      "claim_id": "THX-SIGNUPS-LIMIT",
+      "verdict": "supported",
+      "reason": "Matches the recorded quote and the source page; only expands the POS abbreviation."
+    }
+  ]
+}

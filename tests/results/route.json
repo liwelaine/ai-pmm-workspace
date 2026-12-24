@@ -1,0 +1,56 @@
+{
+ "none": {
+  "ok": true,
+  "used": [],
+  "general_marketing_skills_present": 7
+ },
+ "content-qa": {
+  "ok": true,
+  "used": [
+   "content-qa"
+  ],
+  "general_marketing_skills_present": 7
+ },
+ "sales-enablement": {
+  "ok": true,
+  "used": [
+   "sales-enablement"
+  ],
+  "general_marketing_skills_present": 7
+ },
+ "case-study": {
+  "ok": true,
+  "used": [
+   "case-study"
+  ],
+  "general_marketing_skills_present": 7
+ },
+ "lifecycle-campaign": {
+  "ok": true,
+  "used": [
+   "lifecycle-campaign"
+  ],
+  "general_marketing_skills_present": 7
+ },
+ "competitive-intel": {
+  "ok": true,
+  "used": [
+   "competitive-intel"
+  ],
+  "general_marketing_skills_present": 7
+ },
+ "release-notes": {
+  "ok": true,
+  "used": [
+   "release-notes"
+  ],
+  "general_marketing_skills_present": 7
+ },
+ "seo-aeo": {
+  "ok": true,
+  "used": [
+   "seo-aeo"
+  ],
+  "general_marketing_skills_present": 7
+ }
+}

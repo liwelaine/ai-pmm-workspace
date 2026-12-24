@@ -1,0 +1,34 @@
+{
+  "sha256": "30dab9b440f51024348ba2610285057a409aace53c8bc71afbecb2654f6aafd7",
+  "checked_on": "2026-12-24",
+  "errors": 0,
+  "warnings": 1,
+  "claims": [
+    "BUB-ALL-GUESTS",
+    "PAYX-BRANDS",
+    "PAYX-PRICING",
+    "PAYX-SUITE",
+    "PUNCHH-APIS",
+    "PUNCHH-BRANDING",
+    "PUNCHH-BRANDS",
+    "PUNCHH-HEADLINE",
+    "PUNCHH-LOYALTY",
+    "THX-RECOVERY-SPEED",
+    "THX-ROLES",
+    "THX-SEGMENTS",
+    "THX-SIGNUPS",
+    "THX-SIGNUPS-LIMIT",
+    "THX-SUNDAY"
+  ],
+  "release_blockers": [],
+  "findings": [
+    {
+      "code": "OUTCOME_UNCITED",
+      "severity": "warning",
+      "line": 101,
+      "message": "possible outcome claim without a citation",
+      "text": "Not read: ordering, Guest360, Accelerate, catering, payments, games, passes and fraud pages."
+    }
+  ],
+  "asset": "content/drafts/example-competitive-intel.md"
+}

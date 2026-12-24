@@ -1,0 +1,15 @@
+{
+  "sha256": "c004da588ddfc3b692ca8ffdc68cade7042dd287f19908a6d0ee924c8b45e5b8",
+  "checked_on": "2026-12-24",
+  "errors": 0,
+  "warnings": 0,
+  "claims": [
+    "SONNYS-DIGITAL"
+  ],
+  "release_blockers": [
+    "SONNYS-DIGITAL: status is company-reported, needs human approval",
+    "SONNYS-DIGITAL: customer permission is not-requested"
+  ],
+  "findings": [],
+  "asset": "content/drafts/example-case-study.md"
+}
