@@ -52,7 +52,9 @@ Drafts written without a skill had 3 to 22 script errors; drafts written with on
 - bypassPermissions mode with a person present
 - Real connectors such as HubSpot, Gmail or Slack
 - Repeated runs to measure reliability
-- Mac, Windows, or other Claude Code versions
+- A full draft-to-release run on a Mac. On one Mac (Claude Code 2.1.358, Python 3.9), the 28 automatic tests passed, the four hooks loaded and the release script refused an unapproved draft
+- Double-clicking `start.command` on a Mac. The script was tested on Linux only
+- Windows
 - Whether the content performs better with customers, sales teams or search
 - Whether a Thanx product marketer agrees with the draft brand guide and messaging
 - Thanx's website reuse terms: the page returned no readable content

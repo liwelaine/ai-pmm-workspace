@@ -10,7 +10,7 @@ It is tested but not proven for production use. See [TEST_REPORT.md](TEST_REPORT
 
 You need Claude Code, Python 3 (automatic tests pass on 3.9 and 3.13) and `curl`. Nothing else is installed.
 
-1. Open this folder in Claude Code and accept the prompt to trust it. The safety hooks do not run until you do.
+1. On a Mac, double-click `start.command`. It runs the automatic tests, then opens Claude Code in this folder. Or open a terminal in this folder and run `claude`. Accept the prompt to trust the folder: the safety hooks do not run until you do, or if Claude was started from another folder.
 2. Run `/hooks` and check that the project's hooks are listed.
 3. Ask for something, for example: "Write a Punchh battlecard for our sales reps."
 
