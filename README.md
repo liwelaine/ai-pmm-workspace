@@ -8,7 +8,7 @@ It is tested but not proven for production use. See [TEST_REPORT.md](TEST_REPORT
 
 ## Start
 
-You need Claude Code, Python 3 (tested with 3.13) and `curl`. Nothing else is installed.
+You need Claude Code, Python 3 (automatic tests pass on 3.9 and 3.13) and `curl`. Nothing else is installed.
 
 1. Open this folder in Claude Code and accept the prompt to trust it. The safety hooks do not run until you do.
 2. Run `/hooks` and check that the project's hooks are listed.
