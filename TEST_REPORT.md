@@ -8,7 +8,8 @@
 
 | Area | Result | What was tested |
 |---|---|---|
-| Automatic tests | 28 of 28 passed | Valid, invalid and malformed inputs for the checks and hooks |
+| Automatic tests | 33 of 33 passed | Valid, invalid and malformed inputs for the checks, hooks and browser view |
+| Browser view | Worked in Chromium | Reading drafts, opening evidence, checking pasted text, phone width. Not tested in Safari or with a real PMM |
 | Test quality | 10 of 10 caught | Ten deliberate breaks in the checks. Run before the last rule change |
 | Source wording | 31 of 32 found by script | The other quote is in a PDF and was read by hand |
 | Choosing the right skill | 8 of 8 | One request per skill, plus one that needed none |
@@ -53,7 +54,7 @@ Drafts written without a skill had 3 to 22 script errors; drafts written with on
 - Real connectors such as HubSpot, Gmail or Slack
 - Repeated runs to measure reliability
 - A full draft-to-release run on a Mac. On one Mac (Claude Code 2.1.358, Python 3.9), the 28 automatic tests passed, the four hooks loaded and the release script refused an unapproved draft
-- Double-clicking `start.command` on a Mac. The script was tested on Linux only
+- Double-clicking `open-ui.command` on a Mac. `start.command` worked there when run from a terminal
 - Windows
 - Whether the content performs better with customers, sales teams or search
 - Whether a Thanx product marketer agrees with the draft brand guide and messaging

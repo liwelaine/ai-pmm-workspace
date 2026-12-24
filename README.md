@@ -16,6 +16,18 @@ You need Claude Code, Python 3 (automatic tests pass on 3.9 and 3.13) and `curl`
 
 Use this folder as the session's only project. Some cloud sessions with several repositories do not load project hooks.
 
+## See it in a browser
+
+Double-click `open-ui.command` on a Mac, or run `python3 ui/app.py`. It opens a page on your own computer where you can:
+
+- **Read drafts** and select any number to see the source quote, its limits and who still has to approve it
+- **Search claims** by company, status or word
+- **Check your own text** with the same rules Claude's drafts must pass
+
+The page only reads the project. Writing drafts, approving claims and releasing still happen in Claude Code. Reload the page to see new drafts.
+
+To share a read-only copy, run `python3 ui/app.py --export docs/index.html`. It includes every draft and claim, internal ones too, so read it before you share it. The page loads its fonts from Google Fonts and falls back to your computer's fonts when offline.
+
 ## What is inside
 
 | Part | Where | Purpose |
@@ -24,6 +36,7 @@ Use this folder as the session's only project. Some cloud sessions with several 
 | 3 agents | `.claude/agents/` | research-agent finds sources, editor-agent improves wording, fact-checker-agent gives a pass or fail |
 | Knowledge | `knowledge/` | Claim ledger, product, customer, competitor, brand and messaging files |
 | Checks | `scripts/`, `.claude/hooks/` | Automatic checks, release and publishing controls |
+| Browser view | `ui/`, `docs/index.html` | Local page for reading and checking; read-only copy for sharing |
 | Examples | `content/drafts/example-*.md` | One draft from each writing skill, corrected after fact-checking. Not approved |
 | QA records | `qa/` | Reports, fact-check results, error log, proposed improvements |
 

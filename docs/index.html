@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Evidence desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root {
+  --desk: #dfe5e3; --rail: #17302b; --rail-text: #d5e2dd; --sheet: #fff; --ink: #14211e; --soft: #53635e;
+  --line: #c6d0cc; --mark: #ffe45c; --ok: #0b6b4f; --stop: #b3321b; --wait: #7a5300;
+  --ui: "Schibsted Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --read: "Newsreader", "Iowan Old Style", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 15px/1.5 var(--ui); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #1f7ae0; outline-offset: 2px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+
+.app { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.rail { background: var(--rail); color: var(--rail-text); padding: 28px 16px 20px; display: flex; flex-direction: column; gap: 24px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.brand { font: 600 27px/1.05 var(--read); color: #fff; padding: 0 10px; }
+.rail nav { display: grid; gap: 2px; }
+.rail nav button, .draft-list button { background: none; border: 0; border-radius: 6px; text-align: left; padding: 9px 10px; color: var(--rail-text); }
+.rail nav button { font-weight: 500; }
+.rail button:not([aria-current]):hover { background: #ffffff14; }
+.rail nav [aria-current], .draft-list [aria-current] { background: var(--mark); color: var(--ink); }
+.draft-list { display: grid; gap: 2px; }
+.draft-list h2 { font-size: 13px; font-weight: 500; padding: 0 10px 6px; color: #9db5ad; }
+.draft-list button { display: grid; gap: 1px; line-height: 1.35; }
+.draft-list small { opacity: .8; font-size: 13px; }
+.note { margin-top: auto; padding: 0 10px; font-size: 13px; color: #9db5ad; }
+
+main { padding: 28px clamp(16px, 3vw, 44px) 60px; min-width: 0; }
+.top { max-width: 72ch; margin-bottom: 20px; }
+.top h1 { font: 600 clamp(28px, 3.4vw, 38px)/1.1 var(--read); letter-spacing: -.012em; text-wrap: balance; }
+.top p { color: var(--soft); margin-top: 8px; }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 20px; }
+.steps > div { padding: 13px 18px; }
+.steps > div + div { border-left: 1px solid var(--line); }
+.steps span { display: block; color: var(--soft); font-size: 13px; }
+.steps strong { display: block; font-weight: 700; }
+.ok { color: var(--ok); } .stop { color: var(--stop); } .wait { color: var(--wait); }
+
+.reader { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 350px); gap: 20px; align-items: start; }
+.sheet { background: var(--sheet); border-radius: 3px; padding: clamp(22px, 4vw, 52px); font: 18px/1.6 var(--read); box-shadow: 0 1px 2px #14211e1f, 0 14px 34px -20px #14211e59; overflow-wrap: break-word; min-width: 0; }
+.sheet > * { max-width: 66ch; }
+.sheet h1 { font-size: 31px; line-height: 1.15; margin-bottom: 20px; }
+.sheet h2 { font-size: 23px; line-height: 1.25; margin: 34px 0 10px; }
+.sheet h3 { font-size: 19px; margin: 24px 0 8px; }
+.sheet p { margin: 0 0 12px; }
+.sheet ul, .sheet ol { margin: 0 0 16px; padding-left: 22px; }
+.sheet li { margin-bottom: 6px; }
+.table { max-width: 100%; overflow-x: auto; margin: 0 0 18px; }
+.sheet table { border-collapse: collapse; font: 15px/1.45 var(--ui); min-width: 480px; width: 100%; }
+.sheet th, .sheet td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
+.cite { font: 700 12px/1 var(--ui); min-width: 21px; height: 21px; padding: 0 5px; margin: 0 1px 0 3px; border: 0; border-radius: 11px; background: #e4ece9; color: var(--ink); vertical-align: 3px; }
+.cite:hover { background: var(--mark); }
+.cite.on { background: var(--ink); color: #fff; }
+.lit { background: var(--mark); box-shadow: 0 0 0 4px var(--mark); border-radius: 1px; }
+
+.margin { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; padding: 2px 4px 4px; }
+.margin h2 { font-size: 16px; }
+.margin > p { color: var(--soft); font-size: 14px; margin: 2px 0 12px; }
+.card { border-top: 1px solid #a9b8b2; padding: 12px 8px; scroll-margin: 12px; }
+.card.on { background: var(--sheet); border-radius: 6px; border-top-color: transparent; box-shadow: inset 5px 0 0 var(--mark); padding-left: 16px; }
+.card button.head { all: unset; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 9px; font-weight: 500; line-height: 1.4; }
+.card button.head:focus-visible { outline: 3px solid #1f7ae0; outline-offset: 2px; }
+.card b.n { font-size: 12px; }
+.state { font-size: 13px; font-weight: 500; margin-top: 4px; }
+blockquote { margin: 10px 0; font: 16px/1.45 var(--read); }
+blockquote::before { content: "“"; } blockquote::after { content: "”"; }
+.detail { font-size: 14px; }
+.detail p { margin: 8px 0; }
+.detail a { overflow-wrap: anywhere; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.tools input { flex: 1 1 240px; }
+.tools input, .tools select, textarea { background: var(--sheet); border: 1px solid #93a39d; border-radius: 6px; padding: 10px 12px; }
+.claims { background: var(--sheet); border-radius: 8px; border: 1px solid var(--line); }
+.claims details + details { border-top: 1px solid var(--line); }
+.claims summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 120px minmax(0, 1fr) 190px; gap: 16px; padding: 13px 18px; align-items: baseline; }
+.claims summary::-webkit-details-marker { display: none; }
+.claims summary:hover { background: #f1f5f3; }
+.claims summary span:first-child { color: var(--soft); }
+.claims .state { margin: 0; }
+.claims .detail { padding: 0 18px 16px 154px; max-width: 92ch; }
+.empty { padding: 24px 18px; color: var(--soft); }
+
+.check { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.check label { font-weight: 500; display: block; margin-bottom: 6px; }
+textarea { width: 100%; min-height: 270px; font: 17px/1.55 var(--read); resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.row label { margin: 0; }
+.primary { background: var(--ink); color: #fff; border: 0; border-radius: 6px; padding: 11px 18px; font-weight: 700; }
+.primary:hover { background: #28433c; }
+.primary:disabled { opacity: .5; cursor: default; }
+.plain { background: none; border: 0; padding: 10px 6px; text-decoration: underline; text-underline-offset: 3px; }
+.result h2 { font: 600 24px/1.2 var(--read); }
+.result > p { color: var(--soft); margin: 4px 0 14px; }
+.finding { background: var(--sheet); border-radius: 6px; padding: 14px 16px; margin-bottom: 10px; }
+.finding q { display: block; font: 17px/1.45 var(--read); margin: 5px 0 0; }
+.finding .plain { padding: 3px 0; text-align: left; display: block; font-size: 14px; }
+.finding .more { font-size: 14px; color: var(--soft); margin-top: 9px; }
+.kind { font-size: 13px; font-weight: 700; }
+
+@media (max-width: 1080px) {
+  .reader { grid-template-columns: minmax(0, 1fr); }
+  .margin { position: static; max-height: none; }
+}
+@media (max-width: 760px) {
+  .app { display: block; }
+  .rail { position: static; height: auto; padding: 18px 12px 14px; gap: 14px; }
+  .rail nav { grid-template-columns: repeat(3, 1fr); }
+  .rail nav button { text-align: center; }
+  .note { margin: 0; }
+  .steps { grid-template-columns: 1fr; }
+  .steps > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .check { grid-template-columns: minmax(0, 1fr); }
+  .claims summary { grid-template-columns: 1fr; gap: 2px; }
+  .claims .detail { padding-left: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) { .lit, .card, .cite { transition: background .18s, box-shadow .18s; } }
+@media print { .rail, .margin { display: none; } .app, .reader { display: block; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="rail">
+    <div class="brand">Evidence desk</div>
+    <nav aria-label="Main">
+      <button data-view="drafts">Drafts</button>
+      <button data-view="claims">Claims</button>
+      <button data-view="check">Check text</button>
+    </nav>
+    <div class="draft-list" id="draft-list"></div>
+    <p class="note">Unofficial demo built from public pages. Not commissioned or approved by Thanx, Punchh or Paytronix.</p>
+  </header>
+  <main id="main"></main>
+</div>
+<script>
+const DATA = {"live": false, "drafts": [{"name": "example-case-study", "title": "Sonny's BBQ digital revenue", "type": "case-study", "audience": "external", "body": "# Sonny's BBQ: digital revenue\n\n## Result\n\nThanx reports that digital revenue at Sonny's BBQ grew 15% in six months [C:SONNYS-DIGITAL].\n\n## What this result does not show\n\nThanx says Toast was also implemented at Sonny's BBQ in the last year, so the result does not separate the effect of each product [C:SONNYS-DIGITAL].\n\nThe figure for Sonny's BBQ is company-reported and comes without a stated baseline, exact dates or measurement method [C:SONNYS-DIGITAL].\n\n## Next step\n\nAsk Thanx how digital revenue would be measured for your restaurants.", "claims": ["SONNYS-DIGITAL"], "errors": 0, "warnings": 0, "findings": [], "review": "pass", "blockers": ["SONNYS-DIGITAL: status is company-reported, needs human approval", "SONNYS-DIGITAL: customer permission is not-requested"], "ready": false, "released": false}, {"name": "example-competitive-intel", "title": "Internal comparison of three restaurant guest engagement vendors", "type": "competitor-profile", "audience": "internal", "body": "# Thanx, Punchh and Paytronix\n\nInternal only. Built from the project's knowledge folder, with sources recorded as checked on 2026-12-24. This is an unofficial demo that Thanx has not reviewed or approved.\n\n## Bottom line\n\n- The evidence supports discovery questions, but no confirmed product gap for either competitor.\n- The research behind the competitor profiles covered a few pages per company, so most capabilities are unchecked.\n- Vendor claims here are company-reported, including ours.\n\n## Side by side\n\n### Thanx\n\n- **Headline:** no claim recorded.\n- **Buyer:** the product overview names restaurant marketing leaders; no claim recorded.\n- **Main products:** Thanx reports AI-powered segmentation with 400+ guest attributes [C:THX-SEGMENTS].\n- **Integrations:** Thanx reports that loyalty members paying through Sunday can see points, apply a reward and earn points [C:THX-SUNDAY].\n- **Pricing visibility:** not checked.\n- **Reported proof:** Thanx reports that, among all guests who rated an order thumbs-down since September 1, 2026, 49% came back within 14 days at Bubbakoo's locations with RecoveryAI and 37% at locations without it [C:BUB-ALL-GUESTS].\n\n### Punchh (PAR)\n\n- **Headline:** Punchh's homepage says \"Turn Every Guest Engagement Into Revenue\" [C:PUNCHH-HEADLINE].\n- **Branding:** the homepage states that \"PAR Punchh is now part of PAR Engagement\" [C:PUNCHH-BRANDING].\n- **Buyer:** no claim recorded.\n- **Main products:** Punchh describes a loyalty program that brands can tailor [C:PUNCHH-LOYALTY].\n- **Integrations:** Punchh describes an open ecosystem and APIs for connecting to a brand's existing systems [C:PUNCHH-APIS].\n- **Pricing visibility:** not observed on the homepage, loyalty and marketing-offers pages as of 2026-12-24.\n- **Reported proof:** Punchh reports over 275 global brands [C:PUNCHH-BRANDS].\n\n### Paytronix (Access)\n\n- **Headline:** no claim recorded.\n- **Buyer:** no claim recorded.\n- **Main products:** Paytronix describes one suite with online ordering, loyalty, messaging, AI insights and payments [C:PAYX-SUITE].\n- **Integrations:** the homepage gives two different counts, so no figure is used here (see Conflicts).\n- **Pricing visibility:** Paytronix's pricing page says to fill out a form to be connected with an expert [C:PAYX-PRICING].\n- **Reported proof:** Paytronix reports 1,800 brands [C:PAYX-BRANDS].\n\n## Where they look strong\n\n- Paytronix describes a broad suite that includes ordering and payments, so expect buyers who want fewer vendors to consider it [C:PAYX-SUITE].\n- Punchh reports open APIs, so be ready for integration questions [C:PUNCHH-APIS].\n- Both report brand counts that reps may hear in deals: Punchh over 275 global brands [C:PUNCHH-BRANDS] and Paytronix 1,800 brands [C:PAYX-BRANDS].\n\nThe ledger holds no Thanx brand count to set against those figures, and the two counts may not be defined the same way.\n\n## Gaps we can use\n\nThese are openings to test with a buyer. Each starts from something Thanx reports about itself. Unless noted, the competitor profiles do not record whether anyone looked for the same capability, so treat the comparison as unchecked.\n\n| Opening | What Thanx reports | Ask the buyer | Check before claiming a difference |\n|---|---|---|---|\n| Access control by location | Thanx says custom dashboard roles can be scoped to specific locations [C:THX-ROLES] | \"Who on your team should see which stores?\" | Competitor admin and permission pages |\n| Service recovery | Thanx says RecoveryAI resolves every flagged order in under a minute [C:THX-RECOVERY-SPEED] | \"What happens today when a digital order goes wrong?\" | Competitor feedback and recovery pages |\n| Pay at the table | Thanx says members paying through Sunday can apply a reward and earn points [C:THX-SUNDAY] | \"Do loyalty members get recognized when they pay at the table?\" | Competitor integration lists |\n| Signup attribution | Thanx says its report attributes each loyalty signup to the location that drove it [C:THX-SIGNUPS] | \"Can you tell which stores are driving signups?\" | Competitor reporting pages |\n| Segmentation depth | Thanx reports 400+ guest attributes [C:THX-SEGMENTS] | \"Which guest groups can't you build today?\" | Competitor CRM and AI pages |\n\nLimits to state along with these:\n\n- Thanx says the signup report gets more accurate with POS enrollment or location-tagged QR codes [C:THX-SIGNUPS-LIMIT].\n- The Bubbakoo's result is reported by Thanx, the ledger records no sample size or location selection method, and customer permission has not been requested [C:BUB-ALL-GUESTS].\n- Plan availability for the April 2026 features is unknown.\n\nOne narrow observation on integrations: a list of integration partners was not observed on the Punchh or Paytronix pages listed below as of 2026-12-24. Some of those pages do mention third parties, such as mobile wallets. Logos or other pages may name partners, so use this as a prompt to ask which partners the buyer needs.\n\n## Conflicts a person must resolve\n\n- **Integration count, ledger entry PAYX-INTEGRATIONS:** one homepage carries two different figures. They may count different things. Reps should quote neither.\n- **Thanx customer results:** several are also conflicted in the ledger and are left out of this document.\n\n## What reps should not say\n\n- That either competitor is missing a feature in the table above.\n- That Thanx pricing is more open or cheaper, since our own pricing was not checked.\n- Any reason for the change in Punchh branding, or that the product is being discontinued, since the recorded quote says only \"PAR Punchh is now part of PAR Engagement\" [C:PUNCHH-BRANDING].\n\n## Inference\n\nLow confidence: Punchh appears to be moving under a wider PAR Engagement brand, so reps may hear either name (our reading of what the homepage says) [C:PUNCHH-BRANDING].\n\n## Questions for the team\n\n- Should win/loss notes capture which Punchh or PAR name buyers use?\n- Which of the five openings matter enough to research next?\n- Can someone provide Thanx pricing and plan availability?\n\n## Pages read and not read\n\n### Punchh\n\n- **Read:** homepage, loyalty and marketing-offers pages.\n- **Not read:** ordering, Guest360, Accelerate, catering, payments, games, passes and fraud pages.\n\n### Paytronix\n\n- **Read:** homepage, two loyalty pages and the pricing page.\n- **Not read:** ordering, kiosk, payments, catering, CRM and AI product pages.\n\nNothing can be concluded about pages that were not read.\n\nThe competitor claims expire on 2027-03-24.", "claims": ["BUB-ALL-GUESTS", "PAYX-BRANDS", "PAYX-PRICING", "PAYX-SUITE", "PUNCHH-APIS", "PUNCHH-BRANDING", "PUNCHH-BRANDS", "PUNCHH-HEADLINE", "PUNCHH-LOYALTY", "THX-RECOVERY-SPEED", "THX-ROLES", "THX-SEGMENTS", "THX-SIGNUPS", "THX-SIGNUPS-LIMIT", "THX-SUNDAY"], "errors": 0, "warnings": 1, "findings": [{"code": "OUTCOME_UNCITED", "severity": "warning", "line": 101, "message": "possible outcome claim without a citation", "text": "Not read: ordering, Guest360, Accelerate, catering, payments, games, passes and fraud pages."}], "review": "pass", "blockers": [], "ready": true, "released": false}, {"name": "example-lifecycle-campaign", "title": "Location-scoped roles setup sequence for admins", "type": "email-sequence", "audience": "external", "body": "# Location-scoped roles: admin email sequence\n\n## Sequence overview\n\n**Goal:** an admin creates a custom role and scopes it to specific locations.\n\n**Audience:** dashboard admins at multi-location restaurant brands whose account has no location-scoped role.\n\n**Trigger:** the account has access to role-based permissions and has no location-scoped role.\n\n**Exit for the whole account:** any admin creates a location-scoped role.\n\n| Email | Timing | Purpose | Condition to send | Exit |\n|---|---|---|---|---|\n| Email 1 | Day 0 | Introduce the option | Account meets the trigger | Role created or unsubscribed |\n| Email 2 | Day 4 | Help the admin plan who needs which access | No location-scoped role yet | Role created or unsubscribed |\n| Email 3 | Day 10 | Answer the worry about changing current access | No location-scoped role yet | Sequence ends |\n\n**Suppress:** unsubscribed or unpermitted contacts, accounts with an open support issue, and accounts with an open sales opportunity unless its owner allows the send. A higher-priority active sequence wins. An account does not re-enter without a new trigger and an agreed waiting period.\n\n## Email 1: introduce the option\n\n**Who gets it:** admins at accounts that meet the trigger.\n\n**Who skips it:** anyone covered by the suppression rules.\n\n**Subject line A:** Set dashboard access by location\n\n**Subject line B:** Who on your team should see which locations?\n\n**Preview text:** Create a custom role and scope it to the locations you choose.\n\n**Body:**\n\nHi there,\n\nThanx says you can create custom dashboard roles and scope them to specific locations [C:THX-ROLES].\n\nStart with one person whose work covers particular locations. Create a role for that job, then choose the locations it applies to.\n\n**Call to action:** Create a location-scoped role\n\n## Email 2: plan the role\n\n**Who gets it:** admins at accounts that still have no location-scoped role.\n\n**Who skips it:** accounts that have created one, and anyone covered by the suppression rules.\n\n**Subject line A:** Plan your location roles before you build them\n\n**Subject line B:** A short worksheet for dashboard access\n\n**Preview text:** Answer three questions, then create the role.\n\n**Body:**\n\nHi there,\n\nBefore you create a role, write down the answers to these questions:\n\n- Who needs dashboard access?\n- Which locations does each person work with?\n- What does each person need to do there?\n\nPeople with the same answers can be grouped into one role. Thanx describes custom roles as a way to set the level of access for each person and scope it to specific locations [C:THX-ROLES].\n\n**Call to action:** Build your first role\n\n## Email 3: check current access\n\n**Who gets it:** admins at accounts that still have no location-scoped role.\n\n**Who skips it:** accounts that have created one, and anyone covered by the suppression rules.\n\n**Subject line A:** Your team's current access after the roles launch\n\n**Subject line B:** Review who can see what in your dashboard\n\n**Preview text:** Existing access carried over at launch, so review it when you are ready.\n\n**Body:**\n\nHi there,\n\nThanx's April 2026 release notes say everyone then in the dashboard kept their existing access at launch [C:THX-ROLES-KEEP].\n\nThat makes this a good time to review your user list. Pick anyone whose job is tied to particular locations, and decide whether a location-scoped role fits them better.\n\n**Call to action:** Review access and create a role\n\n## Measurement\n\n**Main measure:** share of eligible accounts that create a location-scoped role, compared with a holdout group where volume allows.\n\n**Guardrails:** unsubscribes, spam complaints and support contacts about access.\n\n**Expected open rates:** no baseline yet. The knowledge folder holds no past email results and no dated industry benchmark, so this plan gives no expected figure for any of the emails. Opens are also unreliable because some mail apps load images automatically, so they are not used to judge success or to branch the sequence.", "claims": ["THX-ROLES", "THX-ROLES-KEEP"], "errors": 0, "warnings": 0, "findings": [], "review": "pass", "blockers": ["THX-ROLES: status is company-reported, needs human approval", "THX-ROLES-KEEP: status is company-reported, needs human approval"], "ready": false, "released": false}, {"name": "example-release-notes", "title": "Location-scoped roles and the Signups by Location report", "type": "release-notes", "audience": "external", "body": "# Location-scoped roles and the Signups by Location report\n\n## Limit dashboard roles to specific locations\n\n**What you can do:** You can create custom roles with the level of access each person on your team needs, and scope those roles to specific locations [C:THX-ROLES].\n\n**Who it helps:** For example, an administrator could set up a role for an area manager that covers only the stores that manager oversees [C:THX-ROLES].\n\n**What to know:** At launch, everyone already in your dashboard keeps their existing access [C:THX-ROLES-KEEP].\n\n## See which locations drive loyalty signups\n\n**What you can do:** The Signups by Location report gives you a per-store breakdown of loyalty signups, with each signup attributed to the location that drove it [C:THX-SIGNUPS].\n\n**Who it helps:** For example, a marketing lead could use the report to compare signups across stores [C:THX-SIGNUPS].\n\n**What to know:** The report gets more accurate as you enable point-of-sale (POS) enrollment or deploy location-tagged UTM QR codes [C:THX-SIGNUPS-LIMIT].", "claims": ["THX-ROLES", "THX-ROLES-KEEP", "THX-SIGNUPS", "THX-SIGNUPS-LIMIT"], "errors": 0, "warnings": 0, "findings": [], "review": "pass", "blockers": ["THX-ROLES: status is company-reported, needs human approval", "THX-ROLES-KEEP: status is company-reported, needs human approval", "THX-SIGNUPS: status is company-reported, needs human approval", "THX-SIGNUPS-LIMIT: status is company-reported, needs human approval"], "ready": false, "released": false}, {"name": "example-sales-enablement", "title": "Punchh battlecard for sales reps", "type": "battlecard", "audience": "internal", "body": "# Punchh battlecard (internal only)\n\n**Checked on:** 2026-12-24. **Pages read:** punchh.com homepage, loyalty and marketing-offers pages.\n**When you will meet them:** not known yet. We have no win/loss or CRM evidence.\n\n## Why buyers may consider them, and what they say\n\n- Punchh's loyalty page describes points, tiers and referrals [C:PUNCHH-LOYALTY].\n- The same page says it has open APIs for integrating with a buyer's existing tech [C:PUNCHH-APIS].\n- Punchh reports it is trusted by over 275 global brands [C:PUNCHH-BRANDS].\n- Punchh's homepage states the headline \"Turn Every Guest Engagement Into Revenue\" [C:PUNCHH-HEADLINE].\n- You may hear another name: its site says \"PAR Punchh is now part of PAR Engagement\" [C:PUNCHH-BRANDING].\n- Pricing: not observed on the pages read as of 2026-12-24.\n\n## Where we may fit better (hypotheses to test)\n\n| If the buyer cares about | What Thanx reports |\n|---|---|\n| Targeting guests | Thanx reports AI-powered segmentation with 400+ guest attributes [C:THX-SEGMENTS]. |\n| Location or franchise access | Thanx says custom dashboard roles can be scoped to locations [C:THX-ROLES]. |\n| Store-level signups | Thanx says its report attributes each signup to a location [C:THX-SIGNUPS]. Thanx says accuracy improves with POS enrollment or tagged QR codes [C:THX-SIGNUPS-LIMIT]. |\n| Pay-at-table | Thanx says loyalty members paying through Sunday can see points, apply a reward and earn points [C:THX-SUNDAY]. |\n| Order recovery | Thanx says RecoveryAI resolves every flagged order in under a minute [C:THX-RECOVERY-SPEED]. |\n\n## Questions to ask\n\n- Which guest groups do you want to reach that you can't reach today?\n- Who needs dashboard access, and should they see every location?\n- Which systems must your loyalty platform connect to?\n- How central are points, tiers and referrals to your program?\n- What happens today when a first-party order goes wrong?\n\n## Likely objections\n\n**Buyer: Punchh has more brands behind it.**\n- Say: Scale is a fair thing to weigh. Fit for your locations matters too.\n- Proof: none comparative. The ledger has no Thanx brand count.\n- Ask: Which brands like yours do you want to hear about?\n\n**Buyer: We need it to work with our stack.**\n- Say: Agreed. We'll confirm each must-have system before you decide.\n- Proof: check every integration with product. Punchh says it offers open APIs [C:PUNCHH-APIS].\n- Ask: Which systems are must-haves?\n- Avoid pitching openness as our edge.\n\n**Buyer: Show me it brings guests back.**\n- Say: Let's agree how you would measure that in your own stores.\n- Internal proof only: Thanx reports that 49% of all guests who gave a thumbs-down since September 1, 2026 returned within 14 days at Bubbakoo's RecoveryAI locations versus 37% at locations without it [C:BUB-ALL-GUESTS].\n- Do not share this Bubbakoo's result with buyers; the company-reported record shows permission not requested, with sample size and location selection not stated [C:BUB-ALL-GUESTS].\n- Ask: What return window matters to you?\n\n**Buyer: Is it secure?**\n- Say: Thanx states it is SOC 2 Type II certified and a PCI DSS Level 1 Service Provider [C:THX-SECURITY].\n- Ask: What does your IT review need?\n\n## When to walk away or slow down\n\nNo evidence yet shows where Punchh is the better fit. Slow down if points, tiers, referrals or a specific integration decide the deal, and confirm Thanx's support with product before claiming it.\n\n## Do not say\n\n- Do not say Punchh lacks any feature, integration or security certification.\n- Do not say why Punchh changed its branding.\n- Do not say Thanx is cheaper; we have no pricing for either company.\n- Do not say Thanx has more integrations or better APIs.\n- Do not use customer results with a buyer; no customer permission is recorded.", "claims": ["BUB-ALL-GUESTS", "PUNCHH-APIS", "PUNCHH-BRANDING", "PUNCHH-BRANDS", "PUNCHH-HEADLINE", "PUNCHH-LOYALTY", "THX-RECOVERY-SPEED", "THX-ROLES", "THX-SECURITY", "THX-SEGMENTS", "THX-SIGNUPS", "THX-SIGNUPS-LIMIT", "THX-SUNDAY"], "errors": 0, "warnings": 5, "findings": [{"code": "COMPETITOR_UNCITED", "severity": "warning", "line": 9, "message": "statement about Punchh has no claim citation", "text": "Pages read: punchh.com homepage, loyalty and marketing-offers pages."}, {"code": "COMPETITOR_UNCITED", "severity": "warning", "line": 41, "message": "statement about Punchh has no claim citation", "text": "Buyer: Punchh has more brands behind it."}, {"code": "COMPETITOR_UNCITED", "severity": "warning", "line": 64, "message": "statement about Punchh has no claim citation", "text": "No evidence yet shows where Punchh is the better fit."}, {"code": "COMPETITOR_UNCITED", "severity": "warning", "line": 68, "message": "statement about Punchh has no claim citation", "text": "Do not say Punchh lacks any feature, integration or security certification."}, {"code": "COMPETITOR_UNCITED", "severity": "warning", "line": 69, "message": "statement about Punchh has no claim citation", "text": "Do not say why Punchh changed its branding."}], "review": "pass", "blockers": [], "ready": true, "released": false}, {"name": "example-seo-aeo", "title": "How do restaurants win back unhappy guests?", "type": "seo-article", "audience": "external", "body": "# How do restaurants win back unhappy guests?\n\nRestaurants win back unhappy guests by hearing about the problem quickly, responding while the visit is still fresh, fixing what went wrong and giving the guest a reason to return. Then they check whether those guests actually come back.\n\n## How do you find out a guest was unhappy?\n\nAsk soon after the order, and make answering easy. A simple thumbs up or thumbs down with room for a comment is enough to start. Send each complaint to someone who can act on it, along with the location and order details.\n\n## What should the response include?\n\n1. Acknowledge the specific problem in plain words.\n2. Apologize without arguing about what happened.\n3. Offer a remedy that fits the problem, such as a replacement, refund or credit.\n4. Tell the location what went wrong so it can fix the cause.\n5. Follow up if the guest replies or the issue is still open.\n\n## How fast should a restaurant respond?\n\nAs soon as it can do so accurately. Software can shorten the wait. Thanx reports that its RecoveryAI product resolves every flagged order in under a minute [C:THX-RECOVERY-SPEED].\n\n## Does recovery bring guests back?\n\nOne company-reported example suggests it can. Thanx's case study of Bubbakoo's, a quick-service burrito brand, compares guests who gave a thumbs down [C:BUB-PROFILE]. Since September 1, 2026, 49% of them came back within 14 days at locations using RecoveryAI, compared with 37% at locations without it [C:BUB-ALL-GUESTS].\n\nThanx also reports on first-time Bubbakoo's guests who rated an order thumbs-down since September 2026: 28% came back within 14 days at RecoveryAI locations, compared with 14% at locations without it [C:BUB-FIRST-TIME].\n\nThese results have limits. The case study figures recorded here do not state the sample size or how locations were chosen [C:BUB-FIRST-TIME], so they do not show that the software alone caused the difference.\n\n## How do you measure whether it works?\n\nCount the share of unhappy guests who return within a set period, such as two weeks. Compare it with similar guests or locations that did not get the same follow-up. Track what the remedies cost alongside what returning guests spend, and report first-time guests separately from all guests.", "claims": ["BUB-ALL-GUESTS", "BUB-FIRST-TIME", "BUB-PROFILE", "THX-RECOVERY-SPEED"], "errors": 0, "warnings": 0, "findings": [], "review": "pass", "blockers": ["BUB-ALL-GUESTS: status is company-reported, needs human approval", "BUB-ALL-GUESTS: customer permission is not-requested", "BUB-FIRST-TIME: status is company-reported, needs human approval", "BUB-FIRST-TIME: customer permission is not-requested", "BUB-PROFILE: status is company-reported, needs human approval", "BUB-PROFILE: customer permission is not-requested", "THX-RECOVERY-SPEED: status is company-reported, needs human approval"], "ready": false, "released": false}], "claims": [{"id": "THX-SEGMENTS", "kind": "product", "subject": "Thanx", "claim": "AI-powered segmentation with 400+ guest attributes", "quote": "AI-powered segmentation and 400+ guest attributes make sophisticated restaurant guest engagement campaigns simple to build and deploy", "source_url": "https://www.thanx.com", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "THX-RECOVERY-SPEED", "kind": "product", "subject": "Thanx", "claim": "RecoveryAI resolves flagged orders in under a minute", "quote": "RecoveryAI resolves every flagged order in under a minute", "source_url": "https://www.thanx.com", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "THX-SECURITY", "kind": "product", "subject": "Thanx", "claim": "SOC 2 Type II certified; PCI DSS Level 1 Service Provider", "quote": "SOC 2 Type II certified, PCI DSS Level 1 Service Provider", "source_url": "https://www.thanx.com", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "THX-ROLES", "kind": "product", "subject": "Thanx", "claim": "Custom dashboard roles that can be scoped to locations", "quote": "Role-based permissions lets you create custom roles with exactly the right level of access for each person on your team and scope those roles to specific locations", "source_url": "https://www.thanx.com/releases/april-2026-product-updates", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "THX-ROLES-KEEP", "kind": "product", "subject": "Thanx", "claim": "Existing dashboard users keep their access at launch", "quote": "Everyone currently in your dashboard keeps their existing access", "source_url": "https://www.thanx.com/releases/april-2026-product-updates", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "THX-SEGMENT-REVIEW", "kind": "product", "subject": "Thanx", "claim": "Review of AI-generated segments stays on by default; skipping it is optional", "quote": "Segment review remains the default option; opting out is your choice", "source_url": "https://www.thanx.com/releases/april-2026-product-updates", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "THX-SUNDAY", "kind": "product", "subject": "Thanx", "claim": "Loyalty members paying through Sunday can log in, see points, apply a reward and earn points", "quote": "existing loyalty members who pay through Sunday's digital bill experience can log in to their Thanx account, see their points balance, apply a reward at checkout, and earn points on the transaction", "source_url": "https://www.thanx.com/releases/april-2026-product-updates", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "THX-SUNDAY-SIZE", "kind": "product", "subject": "Sunday", "claim": "Sunday is used by 3,500+ restaurant brands", "quote": "Sunday is a pay-at-table solution used by 3,500+ restaurant brands", "source_url": "https://www.thanx.com/releases/april-2026-product-updates", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "THX-SIGNUPS", "kind": "product", "subject": "Thanx", "claim": "Signups by Location report attributes each signup to a store", "quote": "The Signups by Location report gives you a per-store breakdown of loyalty signups, with each signup attributed to the location that drove it", "source_url": "https://www.thanx.com/releases/april-2026-product-updates", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "THX-SIGNUPS-LIMIT", "kind": "product", "subject": "Thanx", "claim": "Report accuracy depends on POS enrollment or location-tagged QR codes", "quote": "the report gets more accurate as you enable POS enrollment or deploy location-tagged UTM QR codes", "source_url": "https://www.thanx.com/releases/april-2026-product-updates", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "SONNYS-DISCOUNT", "kind": "customer", "subject": "Sonny's BBQ", "claim": "Effective discount rate fell from about 10% to 1%", "quote": "reduced its effective discount rate from ~10% to 1%", "source_url": "https://www.thanx.com/case-studies/sonnys-bbq", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "conflicted", "notes": "The same case study shows '\u003c1%' in its results box and '1%' in its text. Ask the case study owner which is right, with timeframe and calculation."}, {"id": "SONNYS-LOYAL-42", "kind": "customer", "subject": "Sonny's BBQ", "claim": "42% growth in a group of loyal guests", "quote": "increased habitual users by 42%", "source_url": "https://www.thanx.com/case-studies/sonnys-bbq", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "conflicted", "notes": "Thanx uses '42%' for both 'habitual users' and 'engaged customers', even on the same homepage. The PDF calls it 'habitual customer growth' in 'the last 90 days'. The metric needs one definition."}, {"id": "SONNYS-REDEMPTION", "kind": "customer", "subject": "Sonny's BBQ", "claim": "Redemptions up 4x", "quote": "redemptions by 4x", "source_url": "https://www.thanx.com/case-studies/sonnys-bbq", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "conflicted", "notes": "The same page labels 4x as 'redemption rate', 'redemption efficiency' and 'redemptions'. These are different measures. The PDF adds 'double the redemption rate of previous mass-market campaigns, resulting in a 4x increase in efficiency'. Timeframe not stated. Found by fact-checker-agent."}, {"id": "SONNYS-DIGITAL", "kind": "customer", "subject": "Sonny's BBQ", "claim": "15% digital revenue growth in 6 months, with Thanx and Toast both implemented", "quote": "Through the implementation of Thanx (as well as Toast, also implemented in the last year), Sonny's BBQ grew its digital revenue by 15% in 6 months.", "source_url": "https://cdn.prod.website-files.com/67ebf334c5ed562314ad1fdc/6911eb53b454858159081be4_Thanx-Sonnys-Case-Study.pdf", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "company-reported", "notes": "Always state the period and Toast. Quote is from page 5 of the PDF linked from https://www.thanx.com/case-studies/sonnys-bbq, which omits both. Read by hand: verify_sources.py cannot read PDFs. Baseline, exact dates and measurement method not stated."}, {"id": "OAK-AOV", "kind": "customer", "subject": "Oakberry", "claim": "Loyalty members spend 25% more per in-store order than non-members", "quote": "Loyalty members now spend 25% more per order in-store than non-members", "source_url": "https://www.thanx.com/case-studies/oakberry", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "company-reported", "notes": "Members compared with non-members, so this does not show that loyalty caused the difference."}, {"id": "OAK-SALES", "kind": "customer", "subject": "Oakberry", "claim": "20% month-over-month first-party digital sales growth for two months", "quote": "two straight months of 20% month-over-month growth in first-party digital sales", "source_url": "https://www.thanx.com/case-studies/oakberry", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "company-reported", "notes": "Covers two months only. Starting sales level not stated."}, {"id": "OAK-RETENTION", "kind": "customer", "subject": "Oakberry", "claim": "30-day new guest retention improved by 50%", "quote": "improving 30-day new guest retention by 50%", "source_url": "https://www.thanx.com/case-studies/oakberry", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "conflicted", "notes": "The same page also says 'nearly 50%'. Exact figure and baseline needed."}, {"id": "POKE-MEMBERS", "kind": "customer", "subject": "Pokeworks", "claim": "New member sign-ups grew 4x within seven months", "quote": "4x growth in new member sign-ups", "source_url": "https://www.thanx.com/case-studies/pokeworks", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "company-reported", "notes": "Compared with the previous program, over seven months (stated in the PDF). No baseline figure stated."}, {"id": "POKE-14", "kind": "customer", "subject": "Pokeworks", "claim": "14% loyalty sales increase", "quote": "Double-digit loyalty sales increase YoY, 14% increase in July", "source_url": "https://www.thanx.com", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "conflicted", "notes": "The 14% figure is on the homepage, but the Pokeworks case study gives no figure, only 'double-digit'. The homepage names July; the PDF describes an October campaign."}, {"id": "BUB-PROFILE", "kind": "customer", "subject": "Bubbakoo's", "claim": "147 locations, mostly franchised", "quote": "a QSR burrito brand with 147 locations, most of them run by franchisees", "source_url": "https://www.thanx.com/case-studies/bubbakoos-recoveryai", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "company-reported", "notes": ""}, {"id": "BUB-FIRST-TIME", "kind": "customer", "subject": "Bubbakoo's", "claim": "First-time guests returning within 14 days: 28% at RecoveryAI locations, 14% at others", "quote": "28% of first-time guests came back within 14 days at RecoveryAI locations, compared with 14% at locations without it", "source_url": "https://www.thanx.com/case-studies/bubbakoos-recoveryai", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "company-reported", "notes": "First-time guests who rated an order thumbs-down. The PDF dates this 'since September 2026'; the web page gives no date. Sample size and location selection not stated. Always pair with BUB-ALL-GUESTS."}, {"id": "BUB-ALL-GUESTS", "kind": "customer", "subject": "Bubbakoo's", "claim": "All thumbs-down guests returning within 14 days: 49% vs 37%", "quote": "Across all guests who rated an order thumbs-down since September 1, 2026, 49% at RecoveryAI locations came back within 14 days, compared with 37% at locations without it, a 1.3x lift", "source_url": "https://www.thanx.com/case-studies/bubbakoos-recoveryai", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "company-reported", "notes": "Always state 'since September 1, 2026'. The broader and smaller effect. Sample size and location selection not stated."}, {"id": "BUB-FEES", "kind": "customer", "subject": "Bubbakoo's", "claim": "Returning guests spent $5.20 per $1 in fees within 30 days, before rewards", "quote": "Returning guests spent $5.20 within 30 days for every $1 in fees, before rewards", "source_url": "https://www.thanx.com/case-studies/bubbakoos-recoveryai", "checked_on": "2026-12-24", "expires_on": "2027-06-24", "permission": "not-requested", "status": "company-reported", "notes": "The PDF limits this to guests RecoveryAI resolved and their first return visit. Excludes reward cost and is revenue, not profit. Do not call it ROI."}, {"id": "PUNCHH-HEADLINE", "kind": "competitor", "subject": "Punchh", "claim": "Homepage headline", "quote": "Turn Every Guest Engagement Into Revenue", "source_url": "https://punchh.com/", "checked_on": "2026-12-24", "expires_on": "2027-03-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "PUNCHH-BRANDING", "kind": "competitor", "subject": "Punchh", "claim": "PAR Punchh is now part of PAR Engagement", "quote": "PAR Punchh is now part of PAR Engagement", "source_url": "https://punchh.com/", "checked_on": "2026-12-24", "expires_on": "2027-03-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "PUNCHH-LOYALTY", "kind": "competitor", "subject": "Punchh", "claim": "Loyalty with points, tiers and referrals", "quote": "Create a loyalty program as unique as your brand, points, tiers, referrals, and beyond", "source_url": "https://punchh.com/solutions/loyalty/", "checked_on": "2026-12-24", "expires_on": "2027-03-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "PUNCHH-APIS", "kind": "competitor", "subject": "Punchh", "claim": "Open ecosystem and APIs for integration", "quote": "Our open ecosystem and robust APIs allow for fast, secure integration into your existing tech stack", "source_url": "https://punchh.com/solutions/loyalty/", "checked_on": "2026-12-24", "expires_on": "2027-03-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "PUNCHH-BRANDS", "kind": "competitor", "subject": "Punchh", "claim": "Trusted by over 275 global brands", "quote": "Trusted by over 275 global brands", "source_url": "https://punchh.com/", "checked_on": "2026-12-24", "expires_on": "2027-03-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "PAYX-SUITE", "kind": "competitor", "subject": "Paytronix", "claim": "One suite: online ordering, loyalty, messaging, AI insights, payments", "quote": "Combining online ordering, loyalty, omnichannel messaging, AI insights, and payments in one suite", "source_url": "https://www.paytronix.com/", "checked_on": "2026-12-24", "expires_on": "2027-03-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "PAYX-BRANDS", "kind": "competitor", "subject": "Paytronix", "claim": "Trusted by 1,800 brands", "quote": "Guest Engagement Suite Trusted by 1,800 Brands", "source_url": "https://www.paytronix.com/", "checked_on": "2026-12-24", "expires_on": "2027-03-24", "permission": "not-required", "status": "company-reported", "notes": ""}, {"id": "PAYX-INTEGRATIONS", "kind": "competitor", "subject": "Paytronix", "claim": "Integration count", "quote": "Launch your programs with more than 450 existing integrations", "source_url": "https://www.paytronix.com/", "checked_on": "2026-12-24", "expires_on": "2027-03-24", "permission": "not-required", "status": "conflicted", "notes": "The same homepage also says '500+ integration partners'. These may count different things."}, {"id": "PAYX-PRICING", "kind": "competitor", "subject": "Paytronix", "claim": "Pricing page asks visitors to complete a form", "quote": "Just fill out the form below and one of our program design experts will connect with you", "source_url": "https://www.paytronix.com/pricing/", "checked_on": "2026-12-24", "expires_on": "2027-03-24", "permission": "not-required", "status": "company-reported", "notes": "No price figures observed on this page as of 2026-12-24."}]};
+const claims = Object.fromEntries(DATA.claims.map(c => [c.id, c]));
+const TYPES = {"case-study": "Customer story", "release-notes": "Release notes", "battlecard": "Battlecard", "one-pager": "One-pager",
+  "objection-doc": "Objection answers", "competitor-profile": "Competitor comparison", "seo-article": "Search article", "email-sequence": "Email sequence", "other": "Document"};
+const main = document.getElementById("main");
+const state = {view: "drafts", draft: DATA.drafts[0] && DATA.drafts[0].name, text: "", audience: "external"};
+
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  n.append(...kids.flat().filter(k => k != null && k !== false));
+  return n;
+}
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const audienceLabel = a => a === "internal" ? "Internal" : "For customers";
+
+/* What a person needs to know about a claim, in order of severity. */
+function claimState(c) {
+  if (c.status === "conflicted") return ["stop", "Sources conflict. Do not use"];
+  if (c.status === "rejected") return ["stop", "Rejected. Do not use"];
+  const permission = c.kind === "customer" && c.permission !== "granted";
+  if (c.status === "approved") return permission ? ["wait", "Approved. Needs customer permission"] : ["ok", "Approved"];
+  return ["wait", permission ? "Needs approval and customer permission" : "Needs approval"];
+}
+
+function claimDetail(c) {
+  const link = /^https:\/\//.test(c.source_url)
+    ? el("a", {href: c.source_url, target: "_blank", rel: "noopener noreferrer"}, "Open the source") : c.source_url;
+  return el("div", {class: "detail"},
+    el("blockquote", {}, c.quote),
+    c.notes && el("p", {}, el("strong", {}, c.status === "conflicted" ? "Conflict: " : "Limits: "), c.notes),
+    el("p", {}, link, ` · Checked ${c.checked_on} · Check again by ${c.expires_on}`),
+    el("p", {}, "Citation: ", `[C:${c.id}]`));
+}
+
+/* A small Markdown reader for the forms our drafts use. Text is never parsed as HTML. */
+function inline(text, numbers) {
+  const out = [];
+  for (const part of text.split(/(\[C:[A-Z0-9-]+\]|\*\*.+?\*\*|`[^`]+`|\[[^\]]+\]\(https:\/\/[^)\s]+\))/)) {
+    let m;
+    if (!part) continue;
+    if ((m = part.match(/^\[C:([A-Z0-9-]+)\]$/))) {
+      const id = m[1];
+      if (!numbers.has(id)) numbers.set(id, numbers.size + 1);
+      const label = claims[id] ? claims[id].claim : id;
+      if (out.length && typeof out[out.length - 1] === "string") out[out.length - 1] = out[out.length - 1].trimEnd();
+      out.push(el("button", {class: "cite", "data-id": id, "aria-label": `Evidence ${numbers.get(id)}: ${label}`, onclick: e => select(id, e.currentTarget)}, String(numbers.get(id))));
+    } else if ((m = part.match(/^\*\*(.+)\*\*$/))) out.push(el("strong", {}, inline(m[1], numbers)));
+    else if ((m = part.match(/^`(.+)`$/))) out.push(el("code", {}, m[1]));
+    else if ((m = part.match(/^\[([^\]]+)\]\((.+)\)$/))) out.push(el("a", {href: m[2], target: "_blank", rel: "noopener noreferrer"}, m[1]));
+    else out.push(part);
+  }
+  return out;
+}
+const line = (text, numbers) => el("span", {class: "line"}, inline(text, numbers));
+
+function markdown(source, numbers) {
+  const lines = source.split("\n"), out = [];
+  const cells = row => row.trim().replace(/^\||\|$/g, "").split("|").map(s => s.trim());
+  for (let i = 0; i < lines.length;) {
+    const s = lines[i].trim();
+    let m;
+    if (!s) { i++; continue; }
+    if ((m = s.match(/^(#{1,6})\s+(.*)/))) { out.push(el("h" + Math.min(m[1].length, 3), {}, inline(m[2], numbers))); i++; continue; }
+    if (s.startsWith("|")) {
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) rows.push(cells(lines[i++]));
+      const body = rows.filter(r => !r.every(c => /^:?-+:?$/.test(c)));
+      const head = body.shift() || [];
+      out.push(el("div", {class: "table", tabindex: "0"}, el("table", {},
+        el("thead", {}, el("tr", {}, head.map(c => el("th", {scope: "col"}, inline(c, numbers))))),
+        el("tbody", {}, body.map(r => el("tr", {}, r.map(c => el("td", {}, line(c, numbers)))))))));
+      continue;
+    }
+    const item = /^(?:[-*+]|(\d+)[.)])\s+(.*)/;
+    if ((m = s.match(item))) {
+      const list = el(m[1] ? "ol" : "ul", {});
+      while (i < lines.length && (m = lines[i].trim().match(item))) { list.append(el("li", {}, line(m[2], numbers))); i++; }
+      out.push(list); continue;
+    }
+    const para = [];
+    while (i < lines.length && lines[i].trim() && !/^(#|\||[-*+]\s|\d+[.)]\s)/.test(lines[i].trim())) para.push(lines[i++].trim());
+    out.push(para.length ? el("p", {}, line(para.join(" "), numbers)) : (i++, el("p", {}, s)));
+  }
+  return out;
+}
+
+function select(id, from) {
+  document.querySelectorAll(".lit, .cite.on, .card.on").forEach(n => n.classList.remove("lit", "on"));
+  document.querySelectorAll(".card .detail").forEach(n => n.hidden = true);
+  const marks = [...document.querySelectorAll(`.cite[data-id="${id}"]`)], card = document.getElementById("card-" + id);
+  marks.forEach(n => { n.classList.add("on"); (n.closest(".line") || n).classList.add("lit"); });
+  document.querySelectorAll(".card .head").forEach(n => n.setAttribute("aria-expanded", "false"));
+  if (card) {
+    card.classList.add("on");
+    card.querySelector(".detail").hidden = false;
+    card.querySelector(".head").setAttribute("aria-expanded", "true");
+  }
+  if (from && from.classList.contains("cite")) card && card.scrollIntoView({block: "nearest"});
+  else if (from && marks[0] && matchMedia("(min-width: 1081px)").matches) marks[0].scrollIntoView({block: "center"});
+}
+
+function step(label, tone, text) { return el("div", {}, el("span", {}, label), el("strong", {class: tone}, text)); }
+
+function draftView() {
+  const d = DATA.drafts.find(x => x.name === state.draft);
+  if (!d) return [el("div", {class: "top"}, el("h1", {}, "No drafts yet"), el("p", {}, "Ask Claude for a battlecard, customer story or release note. It will appear here after you reload."))];
+  const review = {pass: ["ok", "Passed"], fail: ["stop", "Failed"], none: ["wait", "Not done yet"], outdated: ["wait", "Out of date: the draft changed"]}[d.review];
+  const checks = d.errors ? ["stop", plural(d.errors, "error")] : ["ok", d.warnings ? `No errors, ${plural(d.warnings, "warning")}` : "No errors"];
+  const waiting = new Set(d.blockers.map(b => b.split(":")[0])).size;
+  const release = d.released ? ["ok", "Released"] : d.ready ? ["wait", "Ready for a person to release"]
+    : waiting ? ["stop", `Blocked: ${plural(waiting, "claim")} need${waiting === 1 ? "s" : ""} a person`] : ["stop", "Blocked until the checks pass"];
+  const numbers = new Map();
+  const sheet = el("article", {class: "sheet"}, markdown(d.body, numbers));
+  const cards = [...numbers].map(([id, n]) => {
+    const c = claims[id];
+    if (!c) return el("section", {class: "card", id: "card-" + id}, el("p", {class: "state stop"}, `${n}. ${id} is not in the claim list`), el("div", {class: "detail", hidden: true}));
+    const [tone, text] = claimState(c), detail = claimDetail(c);
+    detail.hidden = true;
+    return el("section", {class: "card", id: "card-" + id},
+      el("button", {class: "head", "aria-expanded": "false", onclick: e => select(id, e.currentTarget)}, el("b", {class: "n"}, String(n)), el("span", {}, c.claim)),
+      el("p", {class: "state " + tone}, text), detail);
+  });
+  return [
+    el("div", {class: "top"}, el("h1", {}, d.title), el("p", {}, `${TYPES[d.type] || d.type} · ${audienceLabel(d.audience)}`)),
+    el("section", {class: "steps", "aria-label": "Status"}, step("Automatic checks", ...checks), step("Fact-check by a separate agent", ...review), step("Release", ...release)),
+    el("div", {class: "reader"}, sheet,
+      el("aside", {class: "margin", "aria-label": "Evidence"}, el("h2", {}, "Evidence"),
+        el("p", {}, cards.length ? "Select a number in the text, or a claim here, to see its source." : "This draft cites no claims."), cards))];
+}
+
+function claimsView() {
+  const list = el("div", {class: "claims"}), count = el("p", {role: "status"});
+  const search = el("input", {type: "search", placeholder: "Search claims, quotes and limits", "aria-label": "Search claims"});
+  const subject = el("select", {"aria-label": "Company"}, el("option", {value: ""}, "All companies"), [...new Set(DATA.claims.map(c => c.subject))].map(s => el("option", {}, s)));
+  const status = el("select", {"aria-label": "Status"}, el("option", {value: ""}, "Any status"), el("option", {value: "ok"}, "Approved"), el("option", {value: "wait"}, "Needs a person"), el("option", {value: "stop"}, "Do not use"));
+  function draw() {
+    const q = search.value.trim().toLowerCase();
+    const rows = DATA.claims.filter(c => (!subject.value || c.subject === subject.value) && (!status.value || claimState(c)[0] === status.value)
+      && (!q || [c.id, c.subject, c.claim, c.quote, c.notes].join(" ").toLowerCase().includes(q)));
+    count.textContent = `${rows.length} of ${plural(DATA.claims.length, "claim")}. Most are statements companies make about themselves, not independent facts.`;
+    list.replaceChildren(...(rows.length ? rows.map(c => {
+      const [tone, text] = claimState(c);
+      const used = DATA.drafts.filter(d => d.claims.includes(c.id));
+      const detail = claimDetail(c);
+      if (used.length) detail.append(el("p", {}, "Used in: " + used.map(d => d.title).join("; ")));
+      return el("details", {id: "claim-" + c.id, open: state.open === c.id}, el("summary", {}, el("span", {}, c.subject), el("span", {}, c.claim), el("span", {class: "state " + tone}, text)), detail);
+    }) : [el("p", {class: "empty"}, "No claims match. Try another word or clear a filter.")]));
+  }
+  [search, subject, status].forEach(n => n.addEventListener("input", draw));
+  draw();
+  return [el("div", {class: "top"}, el("h1", {}, "Claims"), count), el("div", {class: "tools"}, search, subject, status), list];
+}
+
+const KINDS = {NUMBER: "Number", QUOTE: "Quotation", RISKY: "Strong claim", COMPETITOR: "Competitor", CUSTOMER: "Customer", OUTCOME: "Result", BRAND: "Brand voice", SOURCE: "Source", ATTRIBUTION: "Attribution", PLACEHOLDER: "Placeholder"};
+const SAMPLE = "Punchh lacks an API.\n\nBubbakoo's brought back 49% of unhappy guests with RecoveryAI.\n\nThanx is the best loyalty platform for restaurants.";
+
+function openClaim(id) { state.open = id; show("claims"); const n = document.getElementById("claim-" + id); n.scrollIntoView({block: "center"}); n.querySelector("summary").focus(); state.open = null; }
+
+function checkView() {
+  const top = el("div", {class: "top"}, el("h1", {}, "Check text"), el("p", {}, "Paste copy to find numbers, customer results and competitor statements that have no evidence. Nothing is saved."));
+  if (!DATA.live) return [top, el("p", {class: "finding"}, "This is a read-only copy, so checking is off. To check your own text, download the project and open open-ui.command on a Mac, or run python3 ui/app.py.")];
+  const text = el("textarea", {id: "text", spellcheck: "true"});
+  text.value = state.text;
+  const audience = el("select", {id: "audience"}, el("option", {value: "external"}, "Customers"), el("option", {value: "internal"}, "Internal team"));
+  audience.value = state.audience;
+  const result = el("section", {class: "result", "aria-live": "polite"});
+  const go = el("button", {class: "primary"}, "Check text");
+  async function run() {
+    state.text = text.value; state.audience = audience.value;
+    if (!text.value.trim()) { result.replaceChildren(el("p", {}, "Paste some text first.")); return; }
+    go.disabled = true;
+    try {
+      const r = await fetch("/check", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text: text.value, audience: audience.value})});
+      if (!r.ok) throw new Error();
+      const data = await r.json();
+      result.replaceChildren(
+        el("h2", {}, data.errors ? `${plural(data.errors, "problem")} to fix` : "No problems found"),
+        el("p", {}, data.errors ? "Add evidence, change the wording or cut the sentence." : "The automatic checks cannot tell whether a statement is true. It still needs a fact-check and a person."),
+        ...data.findings.map(f => el("article", {class: "finding"},
+          el("span", {class: "kind " + (f.severity === "error" ? "stop" : "wait")}, `${KINDS[f.code.split("_")[0]] || "Check"}${f.severity === "error" ? "" : " · for your judgment"}`),
+          el("p", {}, f.message[0].toUpperCase() + f.message.slice(1)), f.text && el("q", {}, f.text),
+          f.evidence.length ? el("div", {}, el("p", {class: "more"}, "Evidence on file that may help:"), f.evidence.map(id => el("button", {class: "plain", onclick: () => openClaim(id)}, claims[id].claim))) : null)));
+    } catch { result.replaceChildren(el("h2", {}, "The check did not run"), el("p", {}, "The app may have stopped. Reopen it, then try again.")); }
+    go.disabled = false;
+  }
+  go.addEventListener("click", run);
+  return [top, el("div", {class: "check"},
+    el("div", {}, el("label", {for: "text"}, "Your text"), text,
+      el("div", {class: "row"}, el("label", {for: "audience"}, "Written for"), el("span", {class: "tools", style: "margin:0"}, audience), go,
+        el("button", {class: "plain", onclick: () => { text.value = SAMPLE; run(); }}, "Try an example"))),
+    result)];
+}
+
+function show(view, keepScroll) {
+  state.view = view;
+  document.querySelectorAll("[data-view]").forEach(b => b.dataset.view === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  const list = document.getElementById("draft-list");
+  list.hidden = view !== "drafts";
+  list.replaceChildren(el("h2", {}, plural(DATA.drafts.length, "draft")), ...DATA.drafts.map(d =>
+    el("button", {"aria-current": d.name === state.draft ? "true" : false, onclick: () => { state.draft = d.name; show("drafts"); if (matchMedia("(max-width: 760px)").matches) main.scrollIntoView(); }}, d.title, el("small", {}, `${TYPES[d.type] || d.type} · ${audienceLabel(d.audience)}`))));
+  main.replaceChildren(...{drafts: draftView, claims: claimsView, check: checkView}[view]());
+  if (!keepScroll) scrollTo(0, 0);
+}
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
+show("drafts");
+</script>
+</body>
+</html>

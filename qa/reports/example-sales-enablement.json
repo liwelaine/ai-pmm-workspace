@@ -1,5 +1,5 @@
 {
-  "sha256": "7b623c758292057dc2637363a5918b0c8ce660145176d0823bb1a1222020fe5d",
+  "sha256": "945805c9f227a0623452fdd61e806ea5f7034f994bad5390d95ac4f85b9401ab",
   "checked_on": "2026-12-24",
   "errors": 0,
   "warnings": 5,
@@ -30,28 +30,28 @@
     {
       "code": "COMPETITOR_UNCITED",
       "severity": "warning",
-      "line": 42,
+      "line": 41,
       "message": "statement about Punchh has no claim citation",
       "text": "Buyer: Punchh has more brands behind it."
     },
     {
       "code": "COMPETITOR_UNCITED",
       "severity": "warning",
-      "line": 65,
+      "line": 64,
       "message": "statement about Punchh has no claim citation",
       "text": "No evidence yet shows where Punchh is the better fit."
     },
     {
       "code": "COMPETITOR_UNCITED",
       "severity": "warning",
-      "line": 69,
+      "line": 68,
       "message": "statement about Punchh has no claim citation",
       "text": "Do not say Punchh lacks any feature, integration or security certification."
     },
     {
       "code": "COMPETITOR_UNCITED",
       "severity": "warning",
-      "line": 70,
+      "line": 69,
       "message": "statement about Punchh has no claim citation",
       "text": "Do not say why Punchh changed its branding."
     }

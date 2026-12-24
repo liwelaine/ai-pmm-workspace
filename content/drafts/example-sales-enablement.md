@@ -6,8 +6,7 @@ audience: internal
 
 # Punchh battlecard (internal only)
 
-**Checked on:** 2026-12-24. **Pages read:** punchh.com homepage, loyalty and marketing-offers pages. **Status:** draft, not fact-checked or approved.
-
+**Checked on:** 2026-12-24. **Pages read:** punchh.com homepage, loyalty and marketing-offers pages.
 **When you will meet them:** not known yet. We have no win/loss or CRM evidence.
 
 ## Why buyers may consider them, and what they say

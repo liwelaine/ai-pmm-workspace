@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Evidence desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root {
+  --desk: #dfe5e3; --rail: #17302b; --rail-text: #d5e2dd; --sheet: #fff; --ink: #14211e; --soft: #53635e;
+  --line: #c6d0cc; --mark: #ffe45c; --ok: #0b6b4f; --stop: #b3321b; --wait: #7a5300;
+  --ui: "Schibsted Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --read: "Newsreader", "Iowan Old Style", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 15px/1.5 var(--ui); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #1f7ae0; outline-offset: 2px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+
+.app { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.rail { background: var(--rail); color: var(--rail-text); padding: 28px 16px 20px; display: flex; flex-direction: column; gap: 24px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.brand { font: 600 27px/1.05 var(--read); color: #fff; padding: 0 10px; }
+.rail nav { display: grid; gap: 2px; }
+.rail nav button, .draft-list button { background: none; border: 0; border-radius: 6px; text-align: left; padding: 9px 10px; color: var(--rail-text); }
+.rail nav button { font-weight: 500; }
+.rail button:not([aria-current]):hover { background: #ffffff14; }
+.rail nav [aria-current], .draft-list [aria-current] { background: var(--mark); color: var(--ink); }
+.draft-list { display: grid; gap: 2px; }
+.draft-list h2 { font-size: 13px; font-weight: 500; padding: 0 10px 6px; color: #9db5ad; }
+.draft-list button { display: grid; gap: 1px; line-height: 1.35; }
+.draft-list small { opacity: .8; font-size: 13px; }
+.note { margin-top: auto; padding: 0 10px; font-size: 13px; color: #9db5ad; }
+
+main { padding: 28px clamp(16px, 3vw, 44px) 60px; min-width: 0; }
+.top { max-width: 72ch; margin-bottom: 20px; }
+.top h1 { font: 600 clamp(28px, 3.4vw, 38px)/1.1 var(--read); letter-spacing: -.012em; text-wrap: balance; }
+.top p { color: var(--soft); margin-top: 8px; }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 20px; }
+.steps > div { padding: 13px 18px; }
+.steps > div + div { border-left: 1px solid var(--line); }
+.steps span { display: block; color: var(--soft); font-size: 13px; }
+.steps strong { display: block; font-weight: 700; }
+.ok { color: var(--ok); } .stop { color: var(--stop); } .wait { color: var(--wait); }
+
+.reader { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 350px); gap: 20px; align-items: start; }
+.sheet { background: var(--sheet); border-radius: 3px; padding: clamp(22px, 4vw, 52px); font: 18px/1.6 var(--read); box-shadow: 0 1px 2px #14211e1f, 0 14px 34px -20px #14211e59; overflow-wrap: break-word; min-width: 0; }
+.sheet > * { max-width: 66ch; }
+.sheet h1 { font-size: 31px; line-height: 1.15; margin-bottom: 20px; }
+.sheet h2 { font-size: 23px; line-height: 1.25; margin: 34px 0 10px; }
+.sheet h3 { font-size: 19px; margin: 24px 0 8px; }
+.sheet p { margin: 0 0 12px; }
+.sheet ul, .sheet ol { margin: 0 0 16px; padding-left: 22px; }
+.sheet li { margin-bottom: 6px; }
+.table { max-width: 100%; overflow-x: auto; margin: 0 0 18px; }
+.sheet table { border-collapse: collapse; font: 15px/1.45 var(--ui); min-width: 480px; width: 100%; }
+.sheet th, .sheet td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
+.cite { font: 700 12px/1 var(--ui); min-width: 21px; height: 21px; padding: 0 5px; margin: 0 1px 0 3px; border: 0; border-radius: 11px; background: #e4ece9; color: var(--ink); vertical-align: 3px; }
+.cite:hover { background: var(--mark); }
+.cite.on { background: var(--ink); color: #fff; }
+.lit { background: var(--mark); box-shadow: 0 0 0 4px var(--mark); border-radius: 1px; }
+
+.margin { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; padding: 2px 4px 4px; }
+.margin h2 { font-size: 16px; }
+.margin > p { color: var(--soft); font-size: 14px; margin: 2px 0 12px; }
+.card { border-top: 1px solid #a9b8b2; padding: 12px 8px; scroll-margin: 12px; }
+.card.on { background: var(--sheet); border-radius: 6px; border-top-color: transparent; box-shadow: inset 5px 0 0 var(--mark); padding-left: 16px; }
+.card button.head { all: unset; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 9px; font-weight: 500; line-height: 1.4; }
+.card button.head:focus-visible { outline: 3px solid #1f7ae0; outline-offset: 2px; }
+.card b.n { font-size: 12px; }
+.state { font-size: 13px; font-weight: 500; margin-top: 4px; }
+blockquote { margin: 10px 0; font: 16px/1.45 var(--read); }
+blockquote::before { content: "“"; } blockquote::after { content: "”"; }
+.detail { font-size: 14px; }
+.detail p { margin: 8px 0; }
+.detail a { overflow-wrap: anywhere; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.tools input { flex: 1 1 240px; }
+.tools input, .tools select, textarea { background: var(--sheet); border: 1px solid #93a39d; border-radius: 6px; padding: 10px 12px; }
+.claims { background: var(--sheet); border-radius: 8px; border: 1px solid var(--line); }
+.claims details + details { border-top: 1px solid var(--line); }
+.claims summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 120px minmax(0, 1fr) 190px; gap: 16px; padding: 13px 18px; align-items: baseline; }
+.claims summary::-webkit-details-marker { display: none; }
+.claims summary:hover { background: #f1f5f3; }
+.claims summary span:first-child { color: var(--soft); }
+.claims .state { margin: 0; }
+.claims .detail { padding: 0 18px 16px 154px; max-width: 92ch; }
+.empty { padding: 24px 18px; color: var(--soft); }
+
+.check { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.check label { font-weight: 500; display: block; margin-bottom: 6px; }
+textarea { width: 100%; min-height: 270px; font: 17px/1.55 var(--read); resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.row label { margin: 0; }
+.primary { background: var(--ink); color: #fff; border: 0; border-radius: 6px; padding: 11px 18px; font-weight: 700; }
+.primary:hover { background: #28433c; }
+.primary:disabled { opacity: .5; cursor: default; }
+.plain { background: none; border: 0; padding: 10px 6px; text-decoration: underline; text-underline-offset: 3px; }
+.result h2 { font: 600 24px/1.2 var(--read); }
+.result > p { color: var(--soft); margin: 4px 0 14px; }
+.finding { background: var(--sheet); border-radius: 6px; padding: 14px 16px; margin-bottom: 10px; }
+.finding q { display: block; font: 17px/1.45 var(--read); margin: 5px 0 0; }
+.finding .plain { padding: 3px 0; text-align: left; display: block; font-size: 14px; }
+.finding .more { font-size: 14px; color: var(--soft); margin-top: 9px; }
+.kind { font-size: 13px; font-weight: 700; }
+
+@media (max-width: 1080px) {
+  .reader { grid-template-columns: minmax(0, 1fr); }
+  .margin { position: static; max-height: none; }
+}
+@media (max-width: 760px) {
+  .app { display: block; }
+  .rail { position: static; height: auto; padding: 18px 12px 14px; gap: 14px; }
+  .rail nav { grid-template-columns: repeat(3, 1fr); }
+  .rail nav button { text-align: center; }
+  .note { margin: 0; }
+  .steps { grid-template-columns: 1fr; }
+  .steps > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .check { grid-template-columns: minmax(0, 1fr); }
+  .claims summary { grid-template-columns: 1fr; gap: 2px; }
+  .claims .detail { padding-left: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) { .lit, .card, .cite { transition: background .18s, box-shadow .18s; } }
+@media print { .rail, .margin { display: none; } .app, .reader { display: block; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="rail">
+    <div class="brand">Evidence desk</div>
+    <nav aria-label="Main">
+      <button data-view="drafts">Drafts</button>
+      <button data-view="claims">Claims</button>
+      <button data-view="check">Check text</button>
+    </nav>
+    <div class="draft-list" id="draft-list"></div>
+    <p class="note">Unofficial demo built from public pages. Not commissioned or approved by Thanx, Punchh or Paytronix.</p>
+  </header>
+  <main id="main"></main>
+</div>
+<script>
+const DATA = /*DATA*/null;
+const claims = Object.fromEntries(DATA.claims.map(c => [c.id, c]));
+const TYPES = {"case-study": "Customer story", "release-notes": "Release notes", "battlecard": "Battlecard", "one-pager": "One-pager",
+  "objection-doc": "Objection answers", "competitor-profile": "Competitor comparison", "seo-article": "Search article", "email-sequence": "Email sequence", "other": "Document"};
+const main = document.getElementById("main");
+const state = {view: "drafts", draft: DATA.drafts[0] && DATA.drafts[0].name, text: "", audience: "external"};
+
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  n.append(...kids.flat().filter(k => k != null && k !== false));
+  return n;
+}
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const audienceLabel = a => a === "internal" ? "Internal" : "For customers";
+
+/* What a person needs to know about a claim, in order of severity. */
+function claimState(c) {
+  if (c.status === "conflicted") return ["stop", "Sources conflict. Do not use"];
+  if (c.status === "rejected") return ["stop", "Rejected. Do not use"];
+  const permission = c.kind === "customer" && c.permission !== "granted";
+  if (c.status === "approved") return permission ? ["wait", "Approved. Needs customer permission"] : ["ok", "Approved"];
+  return ["wait", permission ? "Needs approval and customer permission" : "Needs approval"];
+}
+
+function claimDetail(c) {
+  const link = /^https:\/\//.test(c.source_url)
+    ? el("a", {href: c.source_url, target: "_blank", rel: "noopener noreferrer"}, "Open the source") : c.source_url;
+  return el("div", {class: "detail"},
+    el("blockquote", {}, c.quote),
+    c.notes && el("p", {}, el("strong", {}, c.status === "conflicted" ? "Conflict: " : "Limits: "), c.notes),
+    el("p", {}, link, ` · Checked ${c.checked_on} · Check again by ${c.expires_on}`),
+    el("p", {}, "Citation: ", `[C:${c.id}]`));
+}
+
+/* A small Markdown reader for the forms our drafts use. Text is never parsed as HTML. */
+function inline(text, numbers) {
+  const out = [];
+  for (const part of text.split(/(\[C:[A-Z0-9-]+\]|\*\*.+?\*\*|`[^`]+`|\[[^\]]+\]\(https:\/\/[^)\s]+\))/)) {
+    let m;
+    if (!part) continue;
+    if ((m = part.match(/^\[C:([A-Z0-9-]+)\]$/))) {
+      const id = m[1];
+      if (!numbers.has(id)) numbers.set(id, numbers.size + 1);
+      const label = claims[id] ? claims[id].claim : id;
+      if (out.length && typeof out[out.length - 1] === "string") out[out.length - 1] = out[out.length - 1].trimEnd();
+      out.push(el("button", {class: "cite", "data-id": id, "aria-label": `Evidence ${numbers.get(id)}: ${label}`, onclick: e => select(id, e.currentTarget)}, String(numbers.get(id))));
+    } else if ((m = part.match(/^\*\*(.+)\*\*$/))) out.push(el("strong", {}, inline(m[1], numbers)));
+    else if ((m = part.match(/^`(.+)`$/))) out.push(el("code", {}, m[1]));
+    else if ((m = part.match(/^\[([^\]]+)\]\((.+)\)$/))) out.push(el("a", {href: m[2], target: "_blank", rel: "noopener noreferrer"}, m[1]));
+    else out.push(part);
+  }
+  return out;
+}
+const line = (text, numbers) => el("span", {class: "line"}, inline(text, numbers));
+
+function markdown(source, numbers) {
+  const lines = source.split("\n"), out = [];
+  const cells = row => row.trim().replace(/^\||\|$/g, "").split("|").map(s => s.trim());
+  for (let i = 0; i < lines.length;) {
+    const s = lines[i].trim();
+    let m;
+    if (!s) { i++; continue; }
+    if ((m = s.match(/^(#{1,6})\s+(.*)/))) { out.push(el("h" + Math.min(m[1].length, 3), {}, inline(m[2], numbers))); i++; continue; }
+    if (s.startsWith("|")) {
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) rows.push(cells(lines[i++]));
+      const body = rows.filter(r => !r.every(c => /^:?-+:?$/.test(c)));
+      const head = body.shift() || [];
+      out.push(el("div", {class: "table", tabindex: "0"}, el("table", {},
+        el("thead", {}, el("tr", {}, head.map(c => el("th", {scope: "col"}, inline(c, numbers))))),
+        el("tbody", {}, body.map(r => el("tr", {}, r.map(c => el("td", {}, line(c, numbers)))))))));
+      continue;
+    }
+    const item = /^(?:[-*+]|(\d+)[.)])\s+(.*)/;
+    if ((m = s.match(item))) {
+      const list = el(m[1] ? "ol" : "ul", {});
+      while (i < lines.length && (m = lines[i].trim().match(item))) { list.append(el("li", {}, line(m[2], numbers))); i++; }
+      out.push(list); continue;
+    }
+    const para = [];
+    while (i < lines.length && lines[i].trim() && !/^(#|\||[-*+]\s|\d+[.)]\s)/.test(lines[i].trim())) para.push(lines[i++].trim());
+    out.push(para.length ? el("p", {}, line(para.join(" "), numbers)) : (i++, el("p", {}, s)));
+  }
+  return out;
+}
+
+function select(id, from) {
+  document.querySelectorAll(".lit, .cite.on, .card.on").forEach(n => n.classList.remove("lit", "on"));
+  document.querySelectorAll(".card .detail").forEach(n => n.hidden = true);
+  const marks = [...document.querySelectorAll(`.cite[data-id="${id}"]`)], card = document.getElementById("card-" + id);
+  marks.forEach(n => { n.classList.add("on"); (n.closest(".line") || n).classList.add("lit"); });
+  document.querySelectorAll(".card .head").forEach(n => n.setAttribute("aria-expanded", "false"));
+  if (card) {
+    card.classList.add("on");
+    card.querySelector(".detail").hidden = false;
+    card.querySelector(".head").setAttribute("aria-expanded", "true");
+  }
+  if (from && from.classList.contains("cite")) card && card.scrollIntoView({block: "nearest"});
+  else if (from && marks[0] && matchMedia("(min-width: 1081px)").matches) marks[0].scrollIntoView({block: "center"});
+}
+
+function step(label, tone, text) { return el("div", {}, el("span", {}, label), el("strong", {class: tone}, text)); }
+
+function draftView() {
+  const d = DATA.drafts.find(x => x.name === state.draft);
+  if (!d) return [el("div", {class: "top"}, el("h1", {}, "No drafts yet"), el("p", {}, "Ask Claude for a battlecard, customer story or release note. It will appear here after you reload."))];
+  const review = {pass: ["ok", "Passed"], fail: ["stop", "Failed"], none: ["wait", "Not done yet"], outdated: ["wait", "Out of date: the draft changed"]}[d.review];
+  const checks = d.errors ? ["stop", plural(d.errors, "error")] : ["ok", d.warnings ? `No errors, ${plural(d.warnings, "warning")}` : "No errors"];
+  const waiting = new Set(d.blockers.map(b => b.split(":")[0])).size;
+  const release = d.released ? ["ok", "Released"] : d.ready ? ["wait", "Ready for a person to release"]
+    : waiting ? ["stop", `Blocked: ${plural(waiting, "claim")} need${waiting === 1 ? "s" : ""} a person`] : ["stop", "Blocked until the checks pass"];
+  const numbers = new Map();
+  const sheet = el("article", {class: "sheet"}, markdown(d.body, numbers));
+  const cards = [...numbers].map(([id, n]) => {
+    const c = claims[id];
+    if (!c) return el("section", {class: "card", id: "card-" + id}, el("p", {class: "state stop"}, `${n}. ${id} is not in the claim list`), el("div", {class: "detail", hidden: true}));
+    const [tone, text] = claimState(c), detail = claimDetail(c);
+    detail.hidden = true;
+    return el("section", {class: "card", id: "card-" + id},
+      el("button", {class: "head", "aria-expanded": "false", onclick: e => select(id, e.currentTarget)}, el("b", {class: "n"}, String(n)), el("span", {}, c.claim)),
+      el("p", {class: "state " + tone}, text), detail);
+  });
+  return [
+    el("div", {class: "top"}, el("h1", {}, d.title), el("p", {}, `${TYPES[d.type] || d.type} · ${audienceLabel(d.audience)}`)),
+    el("section", {class: "steps", "aria-label": "Status"}, step("Automatic checks", ...checks), step("Fact-check by a separate agent", ...review), step("Release", ...release)),
+    el("div", {class: "reader"}, sheet,
+      el("aside", {class: "margin", "aria-label": "Evidence"}, el("h2", {}, "Evidence"),
+        el("p", {}, cards.length ? "Select a number in the text, or a claim here, to see its source." : "This draft cites no claims."), cards))];
+}
+
+function claimsView() {
+  const list = el("div", {class: "claims"}), count = el("p", {role: "status"});
+  const search = el("input", {type: "search", placeholder: "Search claims, quotes and limits", "aria-label": "Search claims"});
+  const subject = el("select", {"aria-label": "Company"}, el("option", {value: ""}, "All companies"), [...new Set(DATA.claims.map(c => c.subject))].map(s => el("option", {}, s)));
+  const status = el("select", {"aria-label": "Status"}, el("option", {value: ""}, "Any status"), el("option", {value: "ok"}, "Approved"), el("option", {value: "wait"}, "Needs a person"), el("option", {value: "stop"}, "Do not use"));
+  function draw() {
+    const q = search.value.trim().toLowerCase();
+    const rows = DATA.claims.filter(c => (!subject.value || c.subject === subject.value) && (!status.value || claimState(c)[0] === status.value)
+      && (!q || [c.id, c.subject, c.claim, c.quote, c.notes].join(" ").toLowerCase().includes(q)));
+    count.textContent = `${rows.length} of ${plural(DATA.claims.length, "claim")}. Most are statements companies make about themselves, not independent facts.`;
+    list.replaceChildren(...(rows.length ? rows.map(c => {
+      const [tone, text] = claimState(c);
+      const used = DATA.drafts.filter(d => d.claims.includes(c.id));
+      const detail = claimDetail(c);
+      if (used.length) detail.append(el("p", {}, "Used in: " + used.map(d => d.title).join("; ")));
+      return el("details", {id: "claim-" + c.id, open: state.open === c.id}, el("summary", {}, el("span", {}, c.subject), el("span", {}, c.claim), el("span", {class: "state " + tone}, text)), detail);
+    }) : [el("p", {class: "empty"}, "No claims match. Try another word or clear a filter.")]));
+  }
+  [search, subject, status].forEach(n => n.addEventListener("input", draw));
+  draw();
+  return [el("div", {class: "top"}, el("h1", {}, "Claims"), count), el("div", {class: "tools"}, search, subject, status), list];
+}
+
+const KINDS = {NUMBER: "Number", QUOTE: "Quotation", RISKY: "Strong claim", COMPETITOR: "Competitor", CUSTOMER: "Customer", OUTCOME: "Result", BRAND: "Brand voice", SOURCE: "Source", ATTRIBUTION: "Attribution", PLACEHOLDER: "Placeholder"};
+const SAMPLE = "Punchh lacks an API.\n\nBubbakoo's brought back 49% of unhappy guests with RecoveryAI.\n\nThanx is the best loyalty platform for restaurants.";
+
+function openClaim(id) { state.open = id; show("claims"); const n = document.getElementById("claim-" + id); n.scrollIntoView({block: "center"}); n.querySelector("summary").focus(); state.open = null; }
+
+function checkView() {
+  const top = el("div", {class: "top"}, el("h1", {}, "Check text"), el("p", {}, "Paste copy to find numbers, customer results and competitor statements that have no evidence. Nothing is saved."));
+  if (!DATA.live) return [top, el("p", {class: "finding"}, "This is a read-only copy, so checking is off. To check your own text, download the project and open open-ui.command on a Mac, or run python3 ui/app.py.")];
+  const text = el("textarea", {id: "text", spellcheck: "true"});
+  text.value = state.text;
+  const audience = el("select", {id: "audience"}, el("option", {value: "external"}, "Customers"), el("option", {value: "internal"}, "Internal team"));
+  audience.value = state.audience;
+  const result = el("section", {class: "result", "aria-live": "polite"});
+  const go = el("button", {class: "primary"}, "Check text");
+  async function run() {
+    state.text = text.value; state.audience = audience.value;
+    if (!text.value.trim()) { result.replaceChildren(el("p", {}, "Paste some text first.")); return; }
+    go.disabled = true;
+    try {
+      const r = await fetch("/check", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text: text.value, audience: audience.value})});
+      if (!r.ok) throw new Error();
+      const data = await r.json();
+      result.replaceChildren(
+        el("h2", {}, data.errors ? `${plural(data.errors, "problem")} to fix` : "No problems found"),
+        el("p", {}, data.errors ? "Add evidence, change the wording or cut the sentence." : "The automatic checks cannot tell whether a statement is true. It still needs a fact-check and a person."),
+        ...data.findings.map(f => el("article", {class: "finding"},
+          el("span", {class: "kind " + (f.severity === "error" ? "stop" : "wait")}, `${KINDS[f.code.split("_")[0]] || "Check"}${f.severity === "error" ? "" : " · for your judgment"}`),
+          el("p", {}, f.message[0].toUpperCase() + f.message.slice(1)), f.text && el("q", {}, f.text),
+          f.evidence.length ? el("div", {}, el("p", {class: "more"}, "Evidence on file that may help:"), f.evidence.map(id => el("button", {class: "plain", onclick: () => openClaim(id)}, claims[id].claim))) : null)));
+    } catch { result.replaceChildren(el("h2", {}, "The check did not run"), el("p", {}, "The app may have stopped. Reopen it, then try again.")); }
+    go.disabled = false;
+  }
+  go.addEventListener("click", run);
+  return [top, el("div", {class: "check"},
+    el("div", {}, el("label", {for: "text"}, "Your text"), text,
+      el("div", {class: "row"}, el("label", {for: "audience"}, "Written for"), el("span", {class: "tools", style: "margin:0"}, audience), go,
+        el("button", {class: "plain", onclick: () => { text.value = SAMPLE; run(); }}, "Try an example"))),
+    result)];
+}
+
+function show(view, keepScroll) {
+  state.view = view;
+  document.querySelectorAll("[data-view]").forEach(b => b.dataset.view === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  const list = document.getElementById("draft-list");
+  list.hidden = view !== "drafts";
+  list.replaceChildren(el("h2", {}, plural(DATA.drafts.length, "draft")), ...DATA.drafts.map(d =>
+    el("button", {"aria-current": d.name === state.draft ? "true" : false, onclick: () => { state.draft = d.name; show("drafts"); if (matchMedia("(max-width: 760px)").matches) main.scrollIntoView(); }}, d.title, el("small", {}, `${TYPES[d.type] || d.type} · ${audienceLabel(d.audience)}`))));
+  main.replaceChildren(...{drafts: draftView, claims: claimsView, check: checkView}[view]());
+  if (!keepScroll) scrollTo(0, 0);
+}
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
+show("drafts");
+</script>
+</body>
+</html>

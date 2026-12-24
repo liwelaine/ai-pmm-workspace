@@ -1,124 +1,130 @@
 {
   "asset": "content/drafts/example-sales-enablement.md",
-  "sha256": "7b623c758292057dc2637363a5918b0c8ce660145176d0823bb1a1222020fe5d",
+  "sha256": "945805c9f227a0623452fdd61e806ea5f7034f994bad5390d95ac4f85b9401ab",
   "reviewer": "fact-checker-agent",
   "result": "pass",
-  "at": "2026-12-24T04:28:23+00:00",
+  "at": "2026-12-24T05:31:40+00:00",
   "reasons": [],
   "findings": [
     {
-      "line": 15,
+      "line": 14,
       "claim_id": "PUNCHH-LOYALTY",
       "verdict": "supported",
-      "reason": "Live loyalty page names points, tiers and referrals; attributed to Punchh's page."
+      "reason": "The loyalty page lists points, tiers and referrals."
+    },
+    {
+      "line": 15,
+      "claim_id": "PUNCHH-APIS",
+      "verdict": "supported",
+      "reason": "The loyalty page describes an open ecosystem, open APIs and integration into the existing tech stack. Attributed to the page."
     },
     {
       "line": 16,
-      "claim_id": "PUNCHH-APIS",
+      "claim_id": "PUNCHH-BRANDS",
       "verdict": "supported",
-      "reason": "Live page says both 'open APIs' and 'robust APIs' for integration into the existing tech stack; attributed."
+      "reason": "Matches 'Trusted by over 275 global brands' on the homepage and is attributed to Punchh."
     },
     {
       "line": 17,
-      "claim_id": "PUNCHH-BRANDS",
+      "claim_id": "PUNCHH-HEADLINE",
       "verdict": "supported",
-      "reason": "Matches 'Trusted by over 275 global brands' and is attributed to Punchh."
+      "reason": "Exact headline, confirmed on the homepage."
     },
     {
       "line": 18,
-      "claim_id": "PUNCHH-HEADLINE",
+      "claim_id": "PUNCHH-BRANDING",
       "verdict": "supported",
-      "reason": "Exact homepage headline."
+      "reason": "Exact quote, confirmed on the homepage. No motive stated."
     },
     {
       "line": 19,
-      "claim_id": "PUNCHH-BRANDING",
-      "verdict": "supported",
-      "reason": "Exact quote from the homepage, with no motive stated."
-    },
-    {
-      "line": 20,
       "claim_id": "UNCITED",
       "verdict": "supported",
-      "reason": "Limited to the pages read and dated; no pricing found in extractions of the homepage, loyalty or marketing-offers pages."
+      "reason": "Dated and limited to the pages read. No pricing found in extracts of the three Punchh pages."
+    },
+    {
+      "line": 25,
+      "claim_id": "THX-SEGMENTS",
+      "verdict": "supported",
+      "reason": "Matches the homepage wording and is attributed to Thanx."
     },
     {
       "line": 26,
-      "claim_id": "THX-SEGMENTS",
+      "claim_id": "THX-ROLES",
       "verdict": "supported",
-      "reason": "Matches the source figure and is attributed to Thanx."
+      "reason": "The release notes say custom roles can be scoped to specific locations."
     },
     {
       "line": 27,
-      "claim_id": "THX-ROLES",
-      "verdict": "supported",
-      "reason": "Matches the source on custom roles scoped to specific locations."
-    },
-    {
-      "line": 28,
       "claim_id": "THX-SIGNUPS",
       "verdict": "supported",
-      "reason": "Matches the source on attributing each signup to a location; attributed."
+      "reason": "The release notes say each signup is attributed to the location that drove it."
+    },
+    {
+      "line": 27,
+      "claim_id": "THX-SIGNUPS-LIMIT",
+      "verdict": "supported",
+      "reason": "States the accuracy condition: POS enrollment or location-tagged QR codes."
     },
     {
       "line": 28,
-      "claim_id": "THX-SIGNUPS-LIMIT",
+      "claim_id": "THX-SUNDAY",
       "verdict": "supported",
-      "reason": "States the accuracy condition beside the capability, as the source does."
+      "reason": "Covers loyalty members paying through Sunday and the listed actions, as in the source."
     },
     {
       "line": 29,
-      "claim_id": "THX-SUNDAY",
-      "verdict": "supported",
-      "reason": "Limited to loyalty members paying through Sunday, matching the source."
-    },
-    {
-      "line": 30,
       "claim_id": "THX-RECOVERY-SPEED",
       "verdict": "supported",
-      "reason": "Uses the source's own wording and is attributed to Thanx."
+      "reason": "Matches the source's 'every flagged order in under a minute' and is attributed to Thanx."
     },
     {
-      "line": 44,
+      "line": 43,
       "claim_id": "UNCITED",
       "verdict": "supported",
-      "reason": "The ledger contains no Thanx brand count."
+      "reason": "The ledger has no Thanx brand count."
     },
     {
-      "line": 49,
+      "line": 48,
       "claim_id": "PUNCHH-APIS",
       "verdict": "supported",
-      "reason": "Attributed to Punchh and matches the live loyalty page."
+      "reason": "Attributed to Punchh and matches the loyalty page."
+    },
+    {
+      "line": 54,
+      "claim_id": "BUB-ALL-GUESTS",
+      "verdict": "supported",
+      "reason": "Overall result with the correct group, start date, window and comparison. No causal claim. Page extract matches the recorded quote."
     },
     {
       "line": 55,
       "claim_id": "BUB-ALL-GUESTS",
       "verdict": "supported",
-      "reason": "Gives the correct population, start date, window and comparison group, with attribution and no causal claim."
+      "reason": "Correctly states that permission is not requested and that sample size and location selection are not stated."
     },
     {
-      "line": 56,
-      "claim_id": "BUB-ALL-GUESTS",
-      "verdict": "supported",
-      "reason": "Correctly reports permission not requested and sample size and location selection not stated."
-    },
-    {
-      "line": 60,
+      "line": 59,
       "claim_id": "THX-SECURITY",
       "verdict": "supported",
-      "reason": "Matches the homepage wording and is presented as Thanx's statement."
+      "reason": "Matches the homepage wording and is attributed to Thanx."
     },
     {
-      "line": 71,
+      "line": 64,
       "claim_id": "UNCITED",
       "verdict": "supported",
-      "reason": "No price figures in the ledger, on the Punchh pages checked or on the Thanx pricing page."
+      "reason": "States a lack of evidence and tells reps to confirm support with product. Makes no comparison."
     },
     {
-      "line": 73,
+      "line": 70,
       "claim_id": "UNCITED",
       "verdict": "supported",
-      "reason": "Every customer claim in the ledger is recorded as permission not requested."
+      "reason": "No price figures in the ledger, on the Punchh pages checked, or for Thanx subscriptions on the Thanx pricing page."
+    },
+    {
+      "line": 72,
+      "claim_id": "UNCITED",
+      "verdict": "supported",
+      "reason": "Every customer claim in the ledger has permission 'not-requested'."
     }
   ]
 }
